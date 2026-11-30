@@ -24,6 +24,7 @@ const ENEMIES := [
 	["Hunter", preload("res://Scenes/enemy_hunter.tscn")],
 	["Viscous Grain", preload("res://Scenes/enemy_grain_swarm.tscn")],
 	["Local Idiots", preload("res://Scenes/enemy_local_idiot_swarm.tscn")],
+	["BOSS Beast Hunter", preload("res://Scenes/enemy_boss_beast_hunter.tscn")],
 ]
 const SPAWN_DISTANCE := 100.0
 

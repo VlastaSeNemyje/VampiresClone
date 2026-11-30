@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ctx4gdprrhc4y"]
 
-[ext_resource type="Script" uid="uid://b1t3flr4tf40w" path="res://Scripts/enemy.gd" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/beast_hunter.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Scenes/boss_trap.tscn" id="6_trap"]
+[ext_resource type="Texture2D" uid="uid://bwfq5ss7qxgp1" path="res://Textures/Sprites/BossHunter trap.png" id="7_trapart"]
 [ext_resource type="Texture2D" uid="uid://bgx6j1pbq1xi4" path="res://Textures/Sprites/BeastHunter.png" id="2_tex"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_hurt"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_hit"]
@@ -74,6 +76,8 @@ script = ExtResource("1_script")
 movement_speed = 12
 hp = 100
 scales_with_difficulty = false
+trap_scene = ExtResource("6_trap")
+trap_texture = ExtResource("7_trapart")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=332416237]
 texture_filter = 1

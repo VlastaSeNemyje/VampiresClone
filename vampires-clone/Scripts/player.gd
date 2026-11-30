@@ -257,7 +257,23 @@ func _notification(what):
 		touch_index = -1
 		touch_vec = Vector2.ZERO
 
-func _physics_process(_delta):
+#Slow (boss traps)
+const SLOW_TINT := Color(0.55, 0.7, 1.0)
+var slow_multiplier := 1.0
+var slow_time_left := 0.0
+
+# A new slow while already slowed keeps the stronger and the longer one, they do not stack.
+func apply_slow(multiplier: float, duration: float) -> void:
+	slow_multiplier = multiplier if slow_time_left <= 0.0 else minf(slow_multiplier, multiplier)
+	slow_time_left = maxf(slow_time_left, duration)
+	animated_sprite_2d.self_modulate = SLOW_TINT
+
+func _physics_process(delta):
+	if slow_time_left > 0.0:
+		slow_time_left -= delta
+		if slow_time_left <= 0.0:
+			slow_multiplier = 1.0
+			animated_sprite_2d.self_modulate = Color.WHITE
 	movement()
 
 func movement():
@@ -273,7 +289,7 @@ func movement():
 	elif x_mov < 0:
 		animated_sprite_2d.flip_h = true
 	
-	velocity = mov.normalized()*movement_speed
+	velocity = mov.normalized()*movement_speed*slow_multiplier
 	move_and_slide()
 	
 	if mov == Vector2.ZERO:
