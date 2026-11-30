@@ -11,7 +11,8 @@ extends CharacterBody2D
 @export var movement_speed: float = 40.0
 @export var hp: float = 80
 @export var maxhp: float = 80
-## Seconds you must survive in this player's world. Reaching this time ends the run as a win; dying earlier is a loss.
+## Seconds on this world's countdown. If the world has a boss (EnemySpawner > Boss Scene), it appears at zero and
+## killing it wins the run. Without a boss, reaching zero is the win. Dying before winning is a loss.
 ## Set per world in each player scene (player.tscn = world 1, player_2.tscn = world 2, player_3.tscn = world 3).
 @export var win_time: int = 360
 ## Multiplier on all experience picked up from gems (1.0 = full value, 0.75 = 25% less).
@@ -153,6 +154,8 @@ var timerSides: Array[TextureRect] = []   # ornaments on both sides of the timer
 var deathTween: Tween
 var death_panel_start := Vector2.ZERO   # where the end panel starts before sliding in
 var win_continued := false   # true once the player chose to keep playing after winning
+var has_boss := false   # set by the EnemySpawner when this world has a boss
+var boss_defeated := false
 var pausePanel: Panel
 
 #Score (built in _build_score_gui, so every player scene gets it)
@@ -714,9 +717,17 @@ func change_time(argtime = 0):
 	if get_s < 10:
 		get_s = str(0, get_s)
 	lblTimer.text = str(get_m,".",get_s)
-	# Surviving until win_time ends the run as a win
-	if time >= win_time and not deathPanel.visible and not win_continued:
+	# Without a boss, surviving until win_time ends the run as a win
+	if not has_boss and time >= win_time and not deathPanel.visible and not win_continued:
 		death()
+
+
+# Called by the EnemySpawner when the boss dies
+func defeat_boss() -> void:
+	if deathPanel.visible:   # the run already ended
+		return
+	boss_defeated = true
+	death()
 
 func adjust_gui_collection(upgrade):
 	var get_upgraded_displayname = UpgradeDb.UPGRADES[upgrade]["displayname"]
@@ -866,7 +877,7 @@ func _on_btn_end_click_end():
 func death():
 	btnPause.visible = false
 	GameProgress.submit_score(world_index, int(score))   # the run is over, won or lost
-	var won = time >= win_time
+	var won = boss_defeated if has_boss else time >= win_time
 	deathPanel.visible = true
 	btnWinContinue.visible = won
 	var btn_retry = deathPanel.get_node("btn_retry")

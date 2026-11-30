@@ -20,6 +20,10 @@ extends Node2D
 ## Moments where the crowd gets much denser around the player.
 @export var pressure_waves: Array[Pressure_wave] = []
 
+@export_group("Boss")
+## Spawns when the countdown reaches zero, and killing it wins the run. Leave empty to win by surviving the countdown.
+@export var boss_scene: PackedScene
+
 @export_group("Endless Mode")
 ## After the base run the waves repeat. Seconds the last waves of a cycle keep spawning while the next cycle's first waves start.
 @export var endless_overlap: int = 30
@@ -36,6 +40,8 @@ extends Node2D
 
 var time = 0
 var _delay_counters := {}
+var _boss_alive := false
+var _boss_fight_time := 0   # seconds spent fighting the boss, they do not move the wave clock
 
 const SIDES = ["up", "down", "right", "left"]
 
@@ -43,13 +49,18 @@ signal changetime(time)
 
 func _ready():
 	connect("changetime",Callable(player,"change_time"))
+	player.has_boss = boss_scene != null
 
 func _on_timer_timeout() -> void:
 	time += 1
 	# The run repeats: cycle 0 is the base run, every later cycle replays the same waves stronger.
 	var run_length = maxi(player.win_time, 1)
-	var cycle = (time - 1) / run_length
-	var local_time = (time - 1) % run_length + 1
+	# While the boss lives, the last waves of the run keep coming and endless mode does not start
+	if _boss_alive:
+		_boss_fight_time += 1
+	var wave_time = time - _boss_fight_time
+	var cycle = (wave_time - 1) / run_length
+	var local_time = (wave_time - 1) % run_length + 1
 	_recycle_far_enemies()
 	_maintain_crowd(local_time)
 	var alive = _count_alive()
@@ -57,7 +68,23 @@ func _on_timer_timeout() -> void:
 	# The last waves of the previous cycle keep coming while the first waves of the new one begin
 	if cycle >= 1 and local_time <= endless_overlap:
 		_spawn_cycle(cycle - 1, run_length, alive)
+	# time only passes run_length once, so there is only ever one boss
+	if boss_scene != null and time == run_length:
+		_spawn_boss()
 	emit_signal("changetime", time)
+
+# The boss ignores the enemy cap. The other enemies stay.
+func _spawn_boss():
+	var boss = boss_scene.instantiate()
+	boss.global_position = get_random_position()
+	_boss_alive = true
+	# deferred: the boss dies inside a physics callback, and winning pauses the game
+	boss.connect("remove_from_array", _on_boss_died, CONNECT_DEFERRED)
+	add_child(boss)
+
+func _on_boss_died(_dead_boss):
+	_boss_alive = false
+	player.defeat_boss()
 
 func _count_alive() -> int:
 	var n = 0

@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://ctx4gdprrhc4y"]
+
+[ext_resource type="Script" uid="uid://b1t3flr4tf40w" path="res://Scripts/enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bgx6j1pbq1xi4" path="res://Textures/Sprites/BeastHunter.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_hurt"]
+[ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_hit"]
+[ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_snd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("2_tex")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("2_tex")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_run"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(28, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(24, 20)
+
+[node name="BossBeastHunter" type="CharacterBody2D" unique_id=2001910551]
+z_index = 1
+collision_layer = 5
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+movement_speed = 12
+hp = 100
+scales_with_difficulty = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=332416237]
+texture_filter = 1
+position = Vector2(0, -18)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_run")
+animation = &"run"
+autoplay = "run"
+frame = 3
+frame_progress = 0.9155866
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627168866]
+visible = false
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="HurtBox" parent="." unique_id=628470061 instance=ExtResource("3_hurt")]
+visible = false
+collision_layer = 4
+collision_mask = 4
+HurtBoxType = 1
+
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=486513834]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitBox" parent="." unique_id=412174103 instance=ExtResource("4_hit")]
+visible = false
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=839422151]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="snd_hit" type="AudioStreamPlayer2D" parent="." unique_id=915195630]
+stream = ExtResource("5_snd")
+bus = &"AttackVFX"
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+
+[editable path="HurtBox"]
+[editable path="HitBox"]

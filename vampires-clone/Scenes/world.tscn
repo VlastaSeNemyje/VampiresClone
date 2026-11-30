@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://b5tupvx3wxuwm" path="res://Scenes/mist.tscn" id="19_mist"]
 [ext_resource type="Script" uid="uid://c3s7dhh8tr5fe" path="res://Scenes/Objects/food_stump_field.gd" id="30_stumps"]
 [ext_resource type="Script" uid="uid://epuc8air7yjw" path="res://Utility/follow_player_ground.gd" id="99_follow"]
+[ext_resource type="PackedScene" path="res://Scenes/enemy_boss_beast_hunter.tscn" id="40_boss"]
 
 [sub_resource type="Resource" id="Spawn_1"]
 script = ExtResource("4_fo5ed")
@@ -273,6 +274,7 @@ pressure_waves = Array[ExtResource("10_pw")]([SubResource("Wave_1"), SubResource
 difficulty_per_cycle = 1.25
 damage_per_cycle = 0.5
 count_per_cycle = 0.5
+boss_scene = ExtResource("40_boss")
 
 [node name="FoodStumpField" type="Node2D" parent="." unique_id=431043961]
 script = ExtResource("30_stumps")
