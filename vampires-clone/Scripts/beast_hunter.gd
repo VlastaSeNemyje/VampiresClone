@@ -3,6 +3,21 @@ extends "res://Scripts/enemy.gd"
 ## All his settings are in the Inspector of the BossBeastHunter node. Health, walking speed, contact damage
 ## and experience are the usual enemy settings (hp, movement_speed, enemy_damage, experience).
 
+@export_group("Stances")
+## First stance: he carries the cage and has the grey bar, its health is the usual hp setting.
+## When it runs out he drops the cage and starts the second stance.
+@export var second_stance_hp: float = 300.0
+## Walking and charge speed in the second stance (1.3 = 30% faster).
+@export var second_stance_speed_multiplier: float = 1.3
+## Number of traps per throw in the second stance (1.2 = 20% more on average).
+@export var second_stance_trap_multiplier: float = 1.2
+## Health bar fill during the first stance. The second stance uses the HealthBar node's own texture.
+@export var first_stance_bar_texture: Texture2D
+## Left on the ground where he drops it.
+@export var cage_scene: PackedScene
+## Animation of the AnimatedSprite2D used after he dropped the cage.
+@export var second_stance_animation: StringName = &"run_free"
+
 @export_group("Attack Cycle")
 ## Seconds he walks towards the player between attacks.
 @export var walk_time: float = 3.0
@@ -122,10 +137,19 @@ var _called_hunters: Array = []
 ## Move, resize or hide it by editing the HealthBar node of the boss scene.
 @onready var health_bar: TextureProgressBar = $HealthBar
 var _max_hp := 0.0
+var stance := 1
+var _run_animation: StringName = &"run"
+var _speed_multiplier := 1.0
+var _trap_multiplier := 1.0
+var _hp_difficulty := 1.0
+var _second_stance_bar_texture: Texture2D
 
 func _ready():
 	super()
 	_max_hp = hp
+	_second_stance_bar_texture = health_bar.texture_progress
+	if first_stance_bar_texture != null:
+		health_bar.texture_progress = first_stance_bar_texture
 	_update_health_bar()
 	_whistle_countdown = first_whistle_delay
 	_aim_line = Line2D.new()
@@ -179,7 +203,7 @@ func _set_state(new_state: State):
 	if state == State.AIM or state == State.RECOVER:
 		animated_sprite_2d.pause()
 	else:
-		animated_sprite_2d.play("run")
+		animated_sprite_2d.play(_run_animation)
 	animated_sprite_2d.speed_scale = charge_animation_speed if state == State.CHARGE else 1.0
 
 # While aiming, charging and recovering he cannot be stunned, slowed or pushed
@@ -206,12 +230,44 @@ func _on_hurt_box_hurt(damage, angle, knockback_amount):
 
 func apply_difficulty(hp_mult: float, damage_mult: float):
 	super(hp_mult, damage_mult)
+	if scales_with_difficulty:
+		_hp_difficulty = hp_mult
 	_max_hp = hp
 	_update_health_bar()
 
 func _update_health_bar():
 	health_bar.max_value = _max_hp
 	health_bar.value = hp
+
+# --- Stances ---
+
+# Damage left over from the blow that ends the first stance is lost
+func _start_second_stance():
+	stance = 2
+	hp = ceili(second_stance_hp * _hp_difficulty)
+	_max_hp = hp
+	health_bar.texture_progress = _second_stance_bar_texture
+	_drop_cage()
+	_speed_multiplier = second_stance_speed_multiplier
+	_trap_multiplier = second_stance_trap_multiplier
+	movement_speed *= _speed_multiplier
+	_run_animation = second_stance_animation
+	# changing the animation keeps it paused if he is aiming or resting
+	var was_playing = animated_sprite_2d.is_playing()
+	animated_sprite_2d.animation = _run_animation
+	if was_playing:
+		animated_sprite_2d.play()
+
+# The cage lines up with the one in his sprite, so it stays exactly where he carried it
+func _drop_cage():
+	if cage_scene == null:
+		return
+	var cage = cage_scene.instantiate()
+	get_parent().add_child(cage)
+	cage.global_position = global_position
+	var sprite = cage.get_node_or_null("AnimatedSprite2D")
+	if sprite != null:
+		sprite.flip_h = animated_sprite_2d.flip_h
 
 # --- Traps ---
 
@@ -220,7 +276,9 @@ func _throw_traps():
 		return
 	# old traps go first, so they can never close the new escape gap
 	_clear_traps()
-	for spot in _pick_trap_spots(randi_range(min_traps, max_traps)):
+	# the random part rounds fractions up or down, so the average is exactly the multiplier
+	var count = floori(randi_range(min_traps, max_traps) * _trap_multiplier + randf())
+	for spot in _pick_trap_spots(count):
 		var trap = trap_scene.instantiate()
 		trap.start_position = global_position
 		trap.target_position = spot
@@ -365,7 +423,7 @@ func _start_charge():
 
 func _process_charge(delta):
 	var from = global_position
-	var step = minf(charge_speed * delta, _charge_length - _charge_travelled)
+	var step = minf(charge_speed * _speed_multiplier * delta, _charge_length - _charge_travelled)
 	global_position += _charge_direction * step
 	_charge_travelled += step
 	if not _charge_has_hit:
@@ -385,6 +443,9 @@ func _end_charge():
 
 func death():
 	if is_dead:
+		return
+	if stance == 1:
+		_start_second_stance()
 		return
 	_aim_line.visible = false
 	health_bar.visible = false

@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/enemy_hunter.tscn" id="8_hunter"]
 [ext_resource type="Texture2D" uid="uid://ceqkjud1vms3l" path="res://Textures/Sprites/BarHealthBcg.png" id="9_barbg"]
 [ext_resource type="Texture2D" uid="uid://dknonegagoxct" path="res://Textures/Sprites/BarHealth.png" id="10_bar"]
+[ext_resource type="Texture2D" uid="uid://cbo4umlqo7hh0" path="res://Textures/Sprites/BarHealthGrey.png" id="11_bargrey"]
+[ext_resource type="PackedScene" path="res://Scenes/leshy_cage.tscn" id="12_cage"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("2_tex")
@@ -35,6 +37,30 @@ region = Rect2(128, 32, 32, 32)
 atlas = ExtResource("2_tex")
 region = Rect2(160, 32, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_free0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_free1"]
+atlas = ExtResource("2_tex")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_free2"]
+atlas = ExtResource("2_tex")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_free3"]
+atlas = ExtResource("2_tex")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_free4"]
+atlas = ExtResource("2_tex")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_free5"]
+atlas = ExtResource("2_tex")
+region = Rect2(160, 96, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_run"]
 animations = [{
 "frames": [{
@@ -59,6 +85,29 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_free0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_free1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_free2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_free3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_free4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_free5")
+}],
+"loop": true,
+"name": &"run_free",
+"speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
@@ -79,8 +128,10 @@ script = ExtResource("1_script")
 trap_scene = ExtResource("6_trap")
 trap_texture = ExtResource("7_trapart")
 hunter_scene = ExtResource("8_hunter")
+cage_scene = ExtResource("12_cage")
+first_stance_bar_texture = ExtResource("11_bargrey")
 movement_speed = 12
-hp = 100
+hp = 300
 scales_with_difficulty = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=332416237]
