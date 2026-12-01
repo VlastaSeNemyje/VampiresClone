@@ -162,9 +162,9 @@ func _get_average_sprite_color() -> Color:
 	_color_cache[texture] = avg
 	return avg
 
-func spawn_death_particles():
+func spawn_death_particles() -> CPUParticles2D:
 	if active_death_particles >= MAX_DEATH_PARTICLES:
-		return
+		return null
 	active_death_particles += 1
 	var particles = CPUParticles2D.new()
 	particles.global_position = global_position
@@ -215,6 +215,7 @@ func spawn_death_particles():
 	get_tree().create_timer(particles.lifetime + 0.2).timeout.connect(func():
 		active_death_particles -= 1
 		particles.queue_free())
+	return particles
 
 func death():
 	if is_dead:

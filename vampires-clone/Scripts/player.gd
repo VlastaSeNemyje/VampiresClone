@@ -45,6 +45,7 @@ var Roots = preload("res://Scenes/Attacks/roots_attack.tscn")
 var MyceliumCircle = preload("res://Scenes/Attacks/mycelium_circle.tscn")
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera: Camera2D = $Camera2D
 
 #AttacksNodes
 @onready var ArrowTimer = get_node("%ArrowTimer")
@@ -738,11 +739,23 @@ func change_time(argtime = 0):
 		death()
 
 
-# Called by the EnemySpawner when the boss dies
-func defeat_boss() -> void:
-	if deathPanel.visible:   # the run already ended
+# Called by the EnemySpawner when the boss dies. With a cage, Leshy is freed before the win screen.
+func defeat_boss(cage: Node2D = null) -> void:
+	if deathPanel.visible or boss_defeated:   # the run already ended
 		return
 	boss_defeated = true
+	if is_instance_valid(cage):
+		# an open level-up screen is finished first, picking a card would unfreeze the game
+		while levelPanel.visible:
+			await get_tree().process_frame
+		if deathPanel.visible:
+			return
+		# freezes enemies, attacks and the player; the cage keeps running
+		btnPause.visible = false
+		get_tree().paused = true
+		healthBar.visible = false   # a screen overlay in some player scenes, it would not move with the camera
+		await cage.release_leshy(camera)
+		cage.queue_free()
 	death()
 
 func adjust_gui_collection(upgrade):
@@ -775,6 +788,7 @@ func adjust_gui_collection(upgrade):
 func _build_pause_gui():
 	var gui = deathPanel.get_parent()
 	death_panel_start = deathPanel.position
+	lblResult.add_theme_font_size_override("font_size", 24)   # leaves room at the sides of the win text
 
 	# The button is paused together with the game, so it cannot be clicked
 	# while the level-up, end-game or pause panel is open.
@@ -906,11 +920,16 @@ func death():
 		btn_retry.grab_focus()
 	emit_signal("playerdeath")
 	get_tree().paused = true
+	# after Leshy's escape the camera goes back to the player behind the end panel
+	if camera.offset != Vector2.ZERO:
+		var pan := camera.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		pan.tween_property(camera, "offset", Vector2.ZERO, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		pan.tween_callback(healthBar.show)
 	deathPanel.position = death_panel_start
 	deathTween = deathPanel.create_tween()
 	deathTween.tween_property(deathPanel,"position",Vector2(220,50),3.0).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	if won:
-		lblResult.text = "Your home is safe"
+		lblResult.text = "You saved the Forest!"
 		sndVictory.play()
 		GameProgress.unlock_next(world_index)
 	else:

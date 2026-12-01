@@ -82,9 +82,9 @@ func _spawn_boss():
 	boss.connect("remove_from_array", _on_boss_died, CONNECT_DEFERRED)
 	add_child(boss)
 
-func _on_boss_died(_dead_boss):
+func _on_boss_died(dead_boss):
 	_boss_alive = false
-	player.defeat_boss()
+	player.defeat_boss(dead_boss.get("cage"))
 
 func _count_alive() -> int:
 	var n = 0

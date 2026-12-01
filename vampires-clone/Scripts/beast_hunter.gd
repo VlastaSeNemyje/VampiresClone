@@ -143,6 +143,8 @@ var _speed_multiplier := 1.0
 var _trap_multiplier := 1.0
 var _hp_difficulty := 1.0
 var _second_stance_bar_texture: Texture2D
+## The dropped cage, Leshy gets out of it when the boss dies.
+var cage: Node2D
 
 func _ready():
 	super()
@@ -262,7 +264,7 @@ func _start_second_stance():
 func _drop_cage():
 	if cage_scene == null:
 		return
-	var cage = cage_scene.instantiate()
+	cage = cage_scene.instantiate()
 	get_parent().add_child(cage)
 	cage.global_position = global_position
 	var sprite = cage.get_node_or_null("AnimatedSprite2D")
@@ -451,3 +453,10 @@ func death():
 	health_bar.visible = false
 	_clear_traps()
 	super()
+
+# His death burst keeps moving while the game is frozen for Leshy's escape
+func spawn_death_particles() -> CPUParticles2D:
+	var particles = super()
+	if particles != null:
+		particles.process_mode = Node.PROCESS_MODE_ALWAYS
+	return particles

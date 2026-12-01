@@ -133,7 +133,7 @@ trap_scene = ExtResource("6_trap")
 trap_texture = ExtResource("7_trapart")
 hunter_scene = ExtResource("8_hunter")
 movement_speed = 12
-hp = 3000
+hp = 2000
 enemy_damage = 25
 scales_with_difficulty = false
 
