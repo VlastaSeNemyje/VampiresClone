@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://ctx4gdprrhc4y"]
 
-[ext_resource type="Script" path="res://Scripts/beast_hunter.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://Scenes/boss_trap.tscn" id="6_trap"]
-[ext_resource type="Texture2D" uid="uid://bwfq5ss7qxgp1" path="res://Textures/Sprites/BossHunter trap.png" id="7_trapart"]
+[ext_resource type="Script" uid="uid://6231vynavl8g" path="res://Scripts/beast_hunter.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bgx6j1pbq1xi4" path="res://Textures/Sprites/BeastHunter.png" id="2_tex"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_hurt"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_hit"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_snd"]
+[ext_resource type="PackedScene" path="res://Scenes/boss_trap.tscn" id="6_trap"]
+[ext_resource type="Texture2D" uid="uid://bwfq5ss7qxgp1" path="res://Textures/Sprites/BossHunter trap.png" id="7_trapart"]
+[ext_resource type="PackedScene" path="res://Scenes/enemy_hunter.tscn" id="8_hunter"]
+[ext_resource type="Texture2D" uid="uid://ceqkjud1vms3l" path="res://Textures/Sprites/BarHealthBcg.png" id="9_barbg"]
+[ext_resource type="Texture2D" uid="uid://dknonegagoxct" path="res://Textures/Sprites/BarHealth.png" id="10_bar"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("2_tex")
@@ -73,11 +76,12 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_script")
+trap_scene = ExtResource("6_trap")
+trap_texture = ExtResource("7_trapart")
+hunter_scene = ExtResource("8_hunter")
 movement_speed = 12
 hp = 100
 scales_with_difficulty = false
-trap_scene = ExtResource("6_trap")
-trap_texture = ExtResource("7_trapart")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=332416237]
 texture_filter = 1
@@ -113,7 +117,18 @@ collision_mask = 2
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_hit")
 
-[node name="snd_hit" type="AudioStreamPlayer2D" parent="." unique_id=915195630]
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=376972557]
+offset_left = -18.0
+offset_top = 14.999999
+offset_right = 14.0
+offset_bottom = 23.0
+scale = Vector2(0.76, 0.2625366)
+mouse_filter = 2
+value = 100.0
+texture_under = ExtResource("9_barbg")
+texture_progress = ExtResource("10_bar")
+
+[node name="snd_hit" type="AudioStreamPlayer2D" parent="." unique_id=836696894]
 stream = ExtResource("5_snd")
 bus = &"AttackVFX"
 

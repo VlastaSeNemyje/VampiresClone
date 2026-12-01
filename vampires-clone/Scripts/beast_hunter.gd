@@ -47,6 +47,36 @@ extends "res://Scripts/enemy.gd"
 ## Circle under an armed trap.
 @export var trap_ready_color: Color = Color(1.0, 0.25, 0.2, 0.35)
 
+@export_group("Whistle")
+## Who answers the whistle. Leave empty to turn the whistle off.
+@export var hunter_scene: PackedScene
+## Seconds after he appears until the first whistle.
+@export var first_whistle_delay: float = 10.0
+## Seconds between whistles.
+@export var whistle_interval: float = 10.0
+@export var hunters_per_whistle: int = 3
+## Most called Hunters alive at the same time. 0 = no limit.
+@export var max_called_hunters: int = 0
+## How far from the player the Hunters appear. 0 = just off screen.
+@export var call_distance: float = 0.0
+## How far apart the called Hunters appear. Keep it small so they arrive as a pack.
+@export var hunter_group_spread: float = 20.0
+
+@export_subgroup("Whistle Look And Sound")
+## Optional sound of the whistle.
+@export var whistle_sound: AudioStream
+@export_range(-40.0, 12.0) var whistle_volume_db: float = 0.0
+## Shown above him when he whistles.
+@export var whistle_text: String = "♪ ♫"
+## Colour of that text.
+@export var whistle_color: Color = Color(1.0, 0.9, 0.4)
+## Where the text starts, measured from the boss.
+@export var whistle_text_offset: Vector2 = Vector2(-10, -62)
+## How far the text floats up while fading.
+@export var whistle_text_rise: float = 16.0
+## Seconds the text stays visible.
+@export var whistle_text_time: float = 1.0
+
 @export_group("Aim")
 ## Total seconds he stands and aims before charging.
 @export var aim_time: float = 1.2
@@ -57,6 +87,10 @@ extends "res://Scripts/enemy.gd"
 @export var aim_locked_color: Color = Color(1.0, 0.15, 0.1, 0.5)
 ## Colour he blinks while aiming.
 @export var aim_blink_color: Color = Color(1.0, 0.45, 0.4)
+## Blink speed while the line follows the player (bigger = faster).
+@export var aim_blink_speed: float = 8.0
+## Blink speed once the direction is locked.
+@export var aim_locked_blink_speed: float = 20.0
 
 @export_group("Charge")
 @export var charge_speed: float = 220.0
@@ -82,9 +116,18 @@ var _charge_travelled := 0.0
 var _charge_has_hit := false
 var _aim_line: Line2D
 var _traps: Array = []   # his own traps, so two bosses (debug spawner) do not clear each other's
+var _whistle_countdown := 0.0
+var _called_hunters: Array = []
+
+## Move, resize or hide it by editing the HealthBar node of the boss scene.
+@onready var health_bar: TextureProgressBar = $HealthBar
+var _max_hp := 0.0
 
 func _ready():
 	super()
+	_max_hp = hp
+	_update_health_bar()
+	_whistle_countdown = first_whistle_delay
 	_aim_line = Line2D.new()
 	_aim_line.width = aim_width
 	_aim_line.points = PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
@@ -93,6 +136,11 @@ func _ready():
 	add_child(_aim_line)
 
 func _physics_process(delta):
+	# runs on its own clock, whatever attack he is in
+	_whistle_countdown -= delta
+	if _whistle_countdown <= 0.0:
+		_whistle_countdown = whistle_interval
+		_whistle()
 	match state:
 		State.WALK:
 			super(delta)
@@ -154,6 +202,16 @@ func _on_hurt_box_hurt(damage, angle, knockback_amount):
 	super(damage, angle, knockback_amount)
 	if _is_unstoppable():
 		knockback = Vector2.ZERO
+	_update_health_bar()
+
+func apply_difficulty(hp_mult: float, damage_mult: float):
+	super(hp_mult, damage_mult)
+	_max_hp = hp
+	_update_health_bar()
+
+func _update_health_bar():
+	health_bar.max_value = _max_hp
+	health_bar.value = hp
 
 # --- Traps ---
 
@@ -208,6 +266,56 @@ func _clear_traps():
 			trap.remove()
 	_traps.clear()
 
+# --- Whistle ---
+
+## Calls a pack of Hunters. They appear together just off screen and ignore the spawner's enemy cap.
+func _whistle():
+	if hunter_scene == null:
+		return
+	var count = hunters_per_whistle
+	if max_called_hunters > 0:
+		_called_hunters = _called_hunters.filter(func(h): return is_instance_valid(h) and not h.is_dead)
+		count = mini(count, max_called_hunters - _called_hunters.size())
+		# no whistle when there is no room for another Hunter
+		if count <= 0:
+			return
+	_show_whistle()
+	var center = _get_call_position()
+	for i in count:
+		var hunter = hunter_scene.instantiate()
+		hunter.global_position = center + Vector2.from_angle(randf() * TAU) * randf_range(0.0, hunter_group_spread)
+		get_parent().add_child(hunter)
+		_called_hunters.append(hunter)
+
+func _get_call_position() -> Vector2:
+	var distance = call_distance
+	if distance <= 0.0:
+		if get_parent().has_method("get_random_position"):
+			return get_parent().get_random_position()
+		# not a child of the EnemySpawner (debug spawner)
+		distance = 350.0
+	return player.global_position + Vector2.from_angle(randf() * TAU) * distance
+
+# Notes that float up from his head and fade, plus the sound if one is set
+func _show_whistle():
+	var notes = Label.new()
+	notes.text = whistle_text
+	notes.modulate = whistle_color
+	notes.position = whistle_text_offset
+	add_child(notes)
+	var tween = notes.create_tween()
+	tween.tween_property(notes, "position:y", notes.position.y - whistle_text_rise, whistle_text_time)
+	tween.parallel().tween_property(notes, "modulate:a", 0.0, whistle_text_time).set_ease(Tween.EASE_IN)
+	tween.tween_callback(notes.queue_free)
+	if whistle_sound != null:
+		var audio = AudioStreamPlayer2D.new()
+		audio.stream = whistle_sound
+		audio.volume_db = whistle_volume_db
+		audio.bus = &"AttackVFX"
+		audio.finished.connect(audio.queue_free)
+		add_child(audio)
+		audio.play()
+
 # --- Aim and charge ---
 
 func _start_aim():
@@ -238,7 +346,7 @@ func _process_aim():
 		_point_at_player()
 	_aim_line.default_color = aim_locked_color if locked else aim_color
 	# red blinking, faster once the direction is locked
-	var blink = 20.0 if locked else 8.0
+	var blink = aim_locked_blink_speed if locked else aim_blink_speed
 	animated_sprite_2d.self_modulate = aim_blink_color if sin(_state_time * blink) > 0.0 else Color.WHITE
 	if _state_time >= aim_time:
 		_start_charge()
@@ -279,5 +387,6 @@ func death():
 	if is_dead:
 		return
 	_aim_line.visible = false
+	health_bar.visible = false
 	_clear_traps()
 	super()
