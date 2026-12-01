@@ -125,13 +125,16 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_script")
+second_stance_hp = 3000.0
+second_stance_speed_multiplier = 1.5
+first_stance_bar_texture = ExtResource("11_bargrey")
+cage_scene = ExtResource("12_cage")
 trap_scene = ExtResource("6_trap")
 trap_texture = ExtResource("7_trapart")
 hunter_scene = ExtResource("8_hunter")
-cage_scene = ExtResource("12_cage")
-first_stance_bar_texture = ExtResource("11_bargrey")
 movement_speed = 12
-hp = 300
+hp = 3000
+enemy_damage = 25
 scales_with_difficulty = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=332416237]
@@ -141,8 +144,8 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_run")
 animation = &"run"
 autoplay = "run"
-frame = 3
-frame_progress = 0.9155866
+frame = 2
+frame_progress = 0.5555609
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627168866]
 visible = false
