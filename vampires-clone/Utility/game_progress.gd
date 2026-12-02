@@ -10,8 +10,8 @@ var selected_index: int = -1
 # two new worlds (see INTEGRATION_NOTES.md).
 const WORLD_SCENES := [
 	"res://Scenes/world.tscn",
-	"res://Scenes/world_2.tscn",
 	"res://Scenes/world_3.tscn",
+	"res://Scenes/world_2.tscn",
 ]
 
 const SAVE_PATH := "user://progress.cfg"

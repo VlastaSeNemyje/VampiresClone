@@ -126,7 +126,7 @@ collision_mask = 16
 motion_mode = 1
 script = ExtResource("1_8os5a")
 starting_upgrade = "arrow1"
-world_index = 1
+world_index = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=494512027]
 position = Vector2(0, -15)

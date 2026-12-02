@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://c1rixmjv8cp"]
-[ext_resource type="Script" path="res://Utility/follow_player_ground.gd" id="99_follow"]
 
 [ext_resource type="Texture2D" uid="uid://fl018gp173cx" path="res://Textures/Tiles/Grass.png" id="1_a02cp"]
-[ext_resource type="Material" path="res://Shaders/ground_grass.tres" id="1_ground"]
-[ext_resource type="Script" path="res://Scenes/Objects/food_stump_field.gd" id="30_stumps"]
+[ext_resource type="Material" uid="uid://blycf3g6k4t4" path="res://Shaders/ground_grass.tres" id="1_ground"]
 [ext_resource type="PackedScene" uid="uid://c7lw3r24jtsuu" path="res://Scenes/player_3.tscn" id="2_go701"]
 [ext_resource type="PackedScene" uid="uid://d1e3hlytsbxte" path="res://Utility/enemy_spawner.tscn" id="3_5a7ea"]
 [ext_resource type="Script" uid="uid://diqfod1cd4yra" path="res://Utility/spawn_info.gd" id="4_fo5ed"]
 [ext_resource type="PackedScene" uid="uid://cdtkhmhdppka" path="res://Scenes/enemy_basic_0.tscn" id="5_0fj1v"]
-[ext_resource type="PackedScene" uid="uid://b4g4ormrns30w" path="res://Scenes/exp_gem.tscn" id="6_5ukr8"]
 [ext_resource type="PackedScene" uid="uid://d0qu2pojwvyyh" path="res://Scenes/enemy_basic_0_elite.tscn" id="6_5v1tr"]
 [ext_resource type="PackedScene" uid="uid://cdt0vfoh7p0cp" path="res://Scenes/enemy_gerald_2.tscn" id="7_0fj1v"]
 [ext_resource type="PackedScene" uid="uid://do6hvpnsvqj1y" path="res://Scenes/enemy_gerald_2_elite.tscn" id="8_ikia7"]
@@ -16,8 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://584qxln27vcy" path="res://Scenes/enemy_nun.tscn" id="9_nun"]
 [ext_resource type="AudioStream" uid="uid://bjiavm3gdgpxg" path="res://Sounds/Music/01. Slay The Evil.wav" id="10_kyxo2"]
 [ext_resource type="Script" uid="uid://djm8y6nl5j05a" path="res://Utility/pressure_wave.gd" id="10_pw"]
-[ext_resource type="Texture2D" uid="uid://cofvdmjhmxq2s" path="res://Textures/Sprites/Forest Side.png" id="11_fs"]
+[ext_resource type="Texture2D" uid="uid://d386yo75eiwtc" path="res://Textures/Sprites/Forest Side.png" id="11_fs"]
 [ext_resource type="Script" uid="uid://dm615omebx2ud" path="res://Scenes/music_level.gd" id="12_c5t2i"]
+[ext_resource type="Script" uid="uid://c3s7dhh8tr5fe" path="res://Scenes/Objects/food_stump_field.gd" id="30_stumps"]
+[ext_resource type="Script" uid="uid://epuc8air7yjw" path="res://Utility/follow_player_ground.gd" id="99_follow"]
 
 [sub_resource type="RectangleShape2D" id="Bound_shape"]
 size = Vector2(200000, 872)
@@ -173,18 +172,16 @@ pulled_per_second = 60
 [node name="World" type="Node2D" unique_id=26020053]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=167768035]
-script = ExtResource("99_follow")
-material = ExtResource("1_ground")
 modulate = Color(0.72, 0.62, 0.9, 1)
 texture_filter = 1
 texture_repeat = 2
+material = ExtResource("1_ground")
 texture = ExtResource("1_a02cp")
 region_enabled = true
 region_rect = Rect2(0, 0, 4000, 4000)
+script = ExtResource("99_follow")
 
 [node name="ForestTop" type="Sprite2D" parent="." unique_id=1799423001]
-follow_y = false
-script = ExtResource("99_follow")
 z_index = 2
 texture_filter = 1
 texture_repeat = 2
@@ -192,10 +189,9 @@ position = Vector2(0, 32)
 texture = ExtResource("11_fs")
 region_enabled = true
 region_rect = Rect2(0, 0, 4000, 360)
+script = ExtResource("99_follow")
 
 [node name="ForestBottom" type="Sprite2D" parent="." unique_id=1888934484]
-follow_y = false
-script = ExtResource("99_follow")
 z_index = 2
 texture_filter = 1
 texture_repeat = 2
@@ -204,6 +200,7 @@ texture = ExtResource("11_fs")
 flip_v = true
 region_enabled = true
 region_rect = Rect2(0, 0, 4000, 360)
+script = ExtResource("99_follow")
 
 [node name="ForestFillTop" type="ColorRect" parent="." unique_id=985897618]
 z_index = 2
@@ -246,15 +243,11 @@ shape = SubResource("Bound_shape")
 spawns = Array[ExtResource("4_fo5ed")]([SubResource("Spawn_1"), SubResource("Spawn_2"), SubResource("Spawn_3"), SubResource("Spawn_4"), SubResource("Spawn_5"), SubResource("Spawn_6"), SubResource("Spawn_7"), SubResource("Spawn_8"), SubResource("Spawn_9"), SubResource("Spawn_10"), SubResource("Spawn_11"), SubResource("Spawn_13"), SubResource("Spawn_14"), SubResource("Spawn_15")])
 pressure_waves = Array[ExtResource("10_pw")]([SubResource("Wave_1"), SubResource("Wave_2"), SubResource("Wave_3"), SubResource("Wave_4")])
 
-[node name="FoodStumpField" type="Node2D" parent="."]
+[node name="FoodStumpField" type="Node2D" parent="." unique_id=39459455]
 script = ExtResource("30_stumps")
 area_size = Vector2(3600, 240)
 
 [node name="Loot" type="Node2D" parent="." unique_id=1105049148 groups=["loot"]]
-
-[node name="ExpGem" parent="." unique_id=221015540 instance=ExtResource("6_5ukr8")]
-position = Vector2(106, -89)
-experience = 500
 
 [node name="snd_Music" type="AudioStreamPlayer" parent="." unique_id=883340347]
 process_mode = 3

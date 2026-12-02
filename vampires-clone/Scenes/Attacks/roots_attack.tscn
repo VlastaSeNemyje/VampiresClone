@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c2vfgscklsbwy" path="res://Scenes/Attacks/root_piece.gd" id="1_piece"]
 [ext_resource type="Script" uid="uid://xlgi5584bn07" path="res://Scenes/Attacks/roots_attack.gd" id="1_roots"]
-[ext_resource type="Texture2D" uid="uid://cy133liey0vjo" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="2_sheet"]
+[ext_resource type="Texture2D" uid="uid://qxoy1ep6064k" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="2_sheet"]
+[ext_resource type="AudioStream" uid="uid://dc0douklv3l8d" path="res://Sounds/VFX/hurt.wav" id="4_t7npe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3vf0b"]
 atlas = ExtResource("2_sheet")
@@ -106,5 +107,9 @@ shape = SubResource("CircleShape2D_root")
 disabled = true
 
 [node name="snd_erupt" type="AudioStreamPlayer2D" parent="RootTemplate" unique_id=66433031]
-volume_db = -6.0
+stream = ExtResource("4_t7npe")
+volume_db = -9.674
+pitch_scale = 0.28
+autoplay = true
+attenuation = 0.5946033
 bus = &"AttackVFX"
