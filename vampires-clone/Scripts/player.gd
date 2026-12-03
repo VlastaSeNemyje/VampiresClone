@@ -29,6 +29,7 @@ extends CharacterBody2D
 
 var last_movement = Vector2.UP
 var time = 0
+var timer_blink: Tween   # blinks the "BOSS TIME!" text
 
 #Experience
 var experience = 0
@@ -734,6 +735,16 @@ func change_time(argtime = 0):
 	if get_s < 10:
 		get_s = str(0, get_s)
 	lblTimer.text = str(get_m,".",get_s)
+	if time_left == 0 and has_boss:
+		lblTimer.text = "BOSS TIME!"
+		if timer_blink == null:
+			timer_blink = create_tween().set_loops()
+			timer_blink.tween_property(lblTimer, "modulate:a", 0.2, 0.4)
+			timer_blink.tween_property(lblTimer, "modulate:a", 1.0, 0.4)
+	elif timer_blink != null:
+		timer_blink.kill()
+		timer_blink = null
+		lblTimer.modulate.a = 1.0
 	# Without a boss, surviving until win_time ends the run as a win
 	if not has_boss and time >= win_time and not deathPanel.visible and not win_continued:
 		death()

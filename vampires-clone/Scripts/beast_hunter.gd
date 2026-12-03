@@ -18,6 +18,12 @@ extends "res://Scripts/enemy.gd"
 ## Animation of the AnimatedSprite2D used after he dropped the cage.
 @export var second_stance_animation: StringName = &"run_free"
 
+@export_group("Entrance")
+## Right after he spawns he runs this much faster, so he gets on screen quickly (3 = triple speed).
+@export var entrance_speed_multiplier: float = 3.0
+## Seconds the fast entrance lasts.
+@export var entrance_time: float = 2.5
+
 @export_group("Attack Cycle")
 ## Seconds he walks towards the player between attacks.
 @export var walk_time: float = 3.0
@@ -140,6 +146,7 @@ var _max_hp := 0.0
 var stance := 1
 var _run_animation: StringName = &"run"
 var _speed_multiplier := 1.0
+var _alive_time := 0.0
 var _trap_multiplier := 1.0
 var _hp_difficulty := 1.0
 var _second_stance_bar_texture: Texture2D
@@ -162,6 +169,7 @@ func _ready():
 	add_child(_aim_line)
 
 func _physics_process(delta):
+	_alive_time += delta
 	# runs on its own clock, whatever attack he is in
 	_whistle_countdown -= delta
 	if _whistle_countdown <= 0.0:
@@ -194,6 +202,8 @@ func _physics_process(delta):
 func _get_move_direction() -> Vector2:
 	if state == State.THROW:
 		return Vector2.ZERO
+	if state == State.WALK and _alive_time < entrance_time:
+		return super() * entrance_speed_multiplier
 	return super()
 
 func _set_state(new_state: State):
