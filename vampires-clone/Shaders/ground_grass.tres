@@ -1,25 +1,25 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://blycf3g6k4t4"]
 
 [ext_resource type="Shader" path="res://Shaders/ground.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" uid="uid://b1hmpjdalasgq" path="res://Textures/Tiles/ground_fine.png" id="2_fine"]
-[ext_resource type="Texture2D" uid="uid://4hhysi1psqoj" path="res://Textures/Tiles/ground_details.png" id="3_details"]
+[ext_resource type="Texture2D" uid="uid://d4khf5gdpqtg3" path="res://Textures/Tiles/ground_details3.png" id="2_725f5"]
+[ext_resource type="Texture2D" uid="uid://dgnac4u074e2n" path="res://Textures/Tiles/ground_fine3.png" id="3_a4vu7"]
 
 [resource]
 shader = ExtResource("1_shader")
-shader_parameter/base_color = Color(0.129, 0.263, 0.133, 1)
+shader_parameter/base_color = Color(0.10485297, 0.21021849, 0.11047945, 1)
 shader_parameter/world_seed = 0.0
-shader_parameter/patch_light_color = Color(0.14269426, 0.28397834, 0.13563523, 1)
-shader_parameter/patch_dark_color = Color(0.11671532, 0.24217534, 0.13343552, 1)
+shader_parameter/patch_light_color = Color(0.09755432, 0.22162056, 0.12559223, 1)
+shader_parameter/patch_dark_color = Color(0.07798628, 0.20048302, 0.096954666, 1)
 shader_parameter/patch_scale = 150.0
 shader_parameter/patch_pixel_size = 4.0
-shader_parameter/patch_light_amount = 0.30400001444
-shader_parameter/patch_dark_amount = 0.362000017195
-shader_parameter/fine_texture = ExtResource("2_fine")
-shader_parameter/fine_tint = Color(1, 1, 1, 1)
+shader_parameter/patch_light_amount = 0.3330000158175
+shader_parameter/patch_dark_amount = 0.3530000167675
+shader_parameter/fine_texture = ExtResource("3_a4vu7")
+shader_parameter/fine_tint = Color(0.55664957, 0.7681329, 0.7570995, 1)
 shader_parameter/fine_coverage = 0.6000000285
 shader_parameter/fine_mask_scale = 90.0
 shader_parameter/fine_mask_pixel_size = 8.0
-shader_parameter/detail_atlas = ExtResource("3_details")
+shader_parameter/detail_atlas = ExtResource("2_725f5")
 shader_parameter/detail_frame_size = Vector2i(16, 16)
 shader_parameter/detail_cell_size = 40.0
 shader_parameter/detail_density = 0.30000001425
