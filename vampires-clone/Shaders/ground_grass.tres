@@ -6,10 +6,10 @@
 
 [resource]
 shader = ExtResource("1_shader")
-shader_parameter/base_color = Color(0.10485297, 0.21021849, 0.11047945, 1)
+shader_parameter/base_color = Color(0.07508352, 0.22950995, 0.17727232, 1)
 shader_parameter/world_seed = 0.0
-shader_parameter/patch_light_color = Color(0.09755432, 0.22162056, 0.12559223, 1)
-shader_parameter/patch_dark_color = Color(0.07798628, 0.20048302, 0.096954666, 1)
+shader_parameter/patch_light_color = Color(0.079918884, 0.24325043, 0.18607908, 1)
+shader_parameter/patch_dark_color = Color(0.06515174, 0.21079701, 0.15982842, 1)
 shader_parameter/patch_scale = 150.0
 shader_parameter/patch_pixel_size = 4.0
 shader_parameter/patch_light_amount = 0.3330000158175

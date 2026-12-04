@@ -208,7 +208,7 @@ offset_top = -1148.0
 offset_right = 100000.0
 offset_bottom = -147.0
 mouse_filter = 2
-color = Color(0.0666667, 0.164706, 0, 1)
+color = Color(0.10980392, 0.16078432, 0.20392157, 1)
 
 [node name="ForestFillBottom" type="ColorRect" parent="." unique_id=825356943]
 z_index = 2
@@ -217,7 +217,7 @@ offset_top = 171.0
 offset_right = 100000.0
 offset_bottom = 1172.0
 mouse_filter = 2
-color = Color(0.0666667, 0.164706, 0, 1)
+color = Color(0.10980392, 0.16078432, 0.20392157, 1)
 
 [node name="BoundTop" type="StaticBody2D" parent="." unique_id=1292532605]
 position = Vector2(-4, -522)
