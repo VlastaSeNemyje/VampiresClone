@@ -6,16 +6,16 @@
 
 [resource]
 shader = ExtResource("1_shader")
-shader_parameter/base_color = Color(0.07508352, 0.22950995, 0.17727232, 1)
+shader_parameter/base_color = Color(0.11252921, 0.20363858, 0.22548282, 1)
 shader_parameter/world_seed = 0.0
-shader_parameter/patch_light_color = Color(0.079918884, 0.24325043, 0.18607908, 1)
-shader_parameter/patch_dark_color = Color(0.06515174, 0.21079701, 0.15982842, 1)
+shader_parameter/patch_light_color = Color(0.12372609, 0.21905684, 0.23978433, 1)
+shader_parameter/patch_dark_color = Color(0.10604071, 0.19226402, 0.21100596, 1)
 shader_parameter/patch_scale = 150.0
 shader_parameter/patch_pixel_size = 4.0
 shader_parameter/patch_light_amount = 0.3330000158175
 shader_parameter/patch_dark_amount = 0.3530000167675
 shader_parameter/fine_texture = ExtResource("3_a4vu7")
-shader_parameter/fine_tint = Color(0.55664957, 0.7681329, 0.7570995, 1)
+shader_parameter/fine_tint = Color(1, 1, 1, 1)
 shader_parameter/fine_coverage = 0.6000000285
 shader_parameter/fine_mask_scale = 90.0
 shader_parameter/fine_mask_pixel_size = 8.0

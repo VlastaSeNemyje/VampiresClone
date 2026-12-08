@@ -15,7 +15,12 @@
 [ext_resource type="Script" uid="uid://djm8y6nl5j05a" path="res://Utility/pressure_wave.gd" id="10_pw"]
 [ext_resource type="Texture2D" uid="uid://d386yo75eiwtc" path="res://Textures/Sprites/Forest Side.png" id="11_fs"]
 [ext_resource type="Script" uid="uid://dm615omebx2ud" path="res://Scenes/music_level.gd" id="12_c5t2i"]
+[ext_resource type="PackedScene" path="res://Scenes/enemy_hunter.tscn" id="13_hunter"]
+[ext_resource type="PackedScene" path="res://Scenes/enemy_decker.tscn" id="14_decker"]
+[ext_resource type="PackedScene" uid="uid://dk547x0egyrys" path="res://Scenes/enemy_grain_swarm.tscn" id="15_grain"]
+[ext_resource type="PackedScene" path="res://Scenes/enemy_local_idiot_swarm.tscn" id="16_idiot"]
 [ext_resource type="Script" uid="uid://c3s7dhh8tr5fe" path="res://Scenes/Objects/food_stump_field.gd" id="30_stumps"]
+[ext_resource type="Script" uid="uid://ympkj6a45qap" path="res://Scenes/Objects/firefly_field.gd" id="31_fireflies"]
 [ext_resource type="Script" uid="uid://epuc8air7yjw" path="res://Utility/follow_player_ground.gd" id="99_follow"]
 
 [sub_resource type="RectangleShape2D" id="Bound_shape"]
@@ -23,25 +28,25 @@ size = Vector2(200000, 872)
 
 [sub_resource type="Resource" id="Spawn_1"]
 script = ExtResource("4_fo5ed")
-time_end = 150
-enemy = ExtResource("5_0fj1v")
-enemy_num = 3
-enemy_spawn_delay = 1
-metadata/_custom_type_script = "uid://diqfod1cd4yra"
-
-[sub_resource type="Resource" id="Spawn_2"]
-script = ExtResource("4_fo5ed")
-time_start = 150
-time_end = 330
+time_end = 60
 enemy = ExtResource("5_0fj1v")
 enemy_num = 4
 enemy_spawn_delay = 1
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
+[sub_resource type="Resource" id="Spawn_2"]
+script = ExtResource("4_fo5ed")
+time_start = 60
+time_end = 150
+enemy = ExtResource("5_0fj1v")
+enemy_num = 5
+enemy_spawn_delay = 1
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
 [sub_resource type="Resource" id="Spawn_3"]
 script = ExtResource("4_fo5ed")
-time_start = 330
-time_end = 540
+time_start = 150
+time_end = 240
 enemy = ExtResource("5_0fj1v")
 enemy_num = 6
 enemy_spawn_delay = 1
@@ -49,125 +54,226 @@ metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_4"]
 script = ExtResource("4_fo5ed")
-time_start = 20
-time_end = 200
-enemy = ExtResource("7_0fj1v")
-enemy_num = 2
-enemy_spawn_delay = 4
+time_start = 240
+time_end = 300
+enemy = ExtResource("5_0fj1v")
+enemy_num = 7
+enemy_spawn_delay = 1
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_5"]
 script = ExtResource("4_fo5ed")
-time_start = 200
-time_end = 540
+time_start = 15
+time_end = 120
 enemy = ExtResource("7_0fj1v")
-enemy_num = 4
+enemy_num = 2
 enemy_spawn_delay = 3
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_6"]
 script = ExtResource("4_fo5ed")
-time_start = 90
-time_end = 540
-enemy = ExtResource("9_nun")
-enemy_num = 2
-enemy_spawn_delay = 8
+time_start = 120
+time_end = 300
+enemy = ExtResource("7_0fj1v")
+enemy_num = 3
+enemy_spawn_delay = 2
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_7"]
 script = ExtResource("4_fo5ed")
-time_start = 45
+time_start = 60
 time_end = 300
-enemy = ExtResource("6_5v1tr")
-enemy_num = 1
-enemy_spawn_delay = 14
+enemy = ExtResource("9_nun")
+enemy_num = 2
+enemy_spawn_delay = 7
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_8"]
 script = ExtResource("4_fo5ed")
-time_start = 300
-time_end = 540
+time_start = 30
+time_end = 150
 enemy = ExtResource("6_5v1tr")
-enemy_num = 2
+enemy_num = 1
 enemy_spawn_delay = 12
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_9"]
 script = ExtResource("4_fo5ed")
-time_start = 120
-time_end = 540
-enemy = ExtResource("8_ikia7")
-enemy_num = 1
-enemy_spawn_delay = 18
+time_start = 150
+time_end = 300
+enemy = ExtResource("6_5v1tr")
+enemy_num = 2
+enemy_spawn_delay = 10
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_10"]
 script = ExtResource("4_fo5ed")
-time_start = 180
-time_end = 420
-enemy = ExtResource("9_lumber")
+time_start = 90
+time_end = 300
+enemy = ExtResource("8_ikia7")
 enemy_num = 1
-enemy_spawn_delay = 40
+enemy_spawn_delay = 15
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_11"]
 script = ExtResource("4_fo5ed")
-time_start = 420
-time_end = 540
+time_start = 150
+time_end = 240
+enemy = ExtResource("9_lumber")
+enemy_num = 1
+enemy_spawn_delay = 30
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_12"]
+script = ExtResource("4_fo5ed")
+time_start = 240
+time_end = 300
 enemy = ExtResource("9_lumber")
 enemy_num = 2
-enemy_spawn_delay = 25
+enemy_spawn_delay = 20
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_13"]
 script = ExtResource("4_fo5ed")
-time_start = 135
-time_end = 150
-enemy = ExtResource("5_0fj1v")
-enemy_num = 12
+time_start = 100
+time_end = 300
+enemy = ExtResource("13_hunter")
+enemy_num = 3
+enemy_spawn_delay = 18
+grouped = true
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_14"]
 script = ExtResource("4_fo5ed")
 time_start = 180
-time_end = 540
-enemy = ExtResource("5_0fj1v")
-enemy_num = 3
-enemy_spawn_delay = 1
+time_end = 300
+enemy = ExtResource("14_decker")
+enemy_num = 1
+enemy_spawn_delay = 12
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Spawn_15"]
 script = ExtResource("4_fo5ed")
-time_start = 180
-time_end = 540
-enemy = ExtResource("7_0fj1v")
+time_start = 45
+time_end = 120
+enemy = ExtResource("16_idiot")
+enemy_num = 1
+enemy_spawn_delay = 18
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_16"]
+script = ExtResource("4_fo5ed")
+time_start = 120
+time_end = 300
+enemy = ExtResource("16_idiot")
+enemy_num = 1
+enemy_spawn_delay = 9
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_17"]
+script = ExtResource("4_fo5ed")
+time_start = 90
+time_end = 300
+enemy = ExtResource("15_grain")
+enemy_num = 1
+enemy_spawn_delay = 16
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_18"]
+script = ExtResource("4_fo5ed")
+time_start = 150
+time_end = 300
+enemy = ExtResource("16_idiot")
 enemy_num = 3
-enemy_spawn_delay = 3
+enemy_spawn_delay = 25
+surround = true
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_19"]
+script = ExtResource("4_fo5ed")
+time_start = 60
+time_end = 68
+enemy = ExtResource("5_0fj1v")
+enemy_num = 14
+surround = true
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_20"]
+script = ExtResource("4_fo5ed")
+time_start = 130
+time_end = 140
+enemy = ExtResource("7_0fj1v")
+enemy_num = 4
+enemy_spawn_delay = 1
+surround = true
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_21"]
+script = ExtResource("4_fo5ed")
+time_start = 200
+time_end = 210
+enemy = ExtResource("5_0fj1v")
+enemy_num = 12
+surround = true
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_22"]
+script = ExtResource("4_fo5ed")
+time_start = 255
+time_end = 255
+enemy = ExtResource("16_idiot")
+enemy_num = 4
+surround = true
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_23"]
+script = ExtResource("4_fo5ed")
+time_start = 285
+time_end = 285
+enemy = ExtResource("15_grain")
+enemy_num = 2
+surround = true
+metadata/_custom_type_script = "uid://diqfod1cd4yra"
+
+[sub_resource type="Resource" id="Spawn_24"]
+script = ExtResource("4_fo5ed")
+time_start = 285
+time_end = 295
+enemy = ExtResource("5_0fj1v")
+enemy_num = 10
+surround = true
 metadata/_custom_type_script = "uid://diqfod1cd4yra"
 
 [sub_resource type="Resource" id="Wave_1"]
 script = ExtResource("10_pw")
-time_start = 135
-time_end = 150
+time_start = 60
+time_end = 72
 
 [sub_resource type="Resource" id="Wave_2"]
 script = ExtResource("10_pw")
-time_start = 270
-time_end = 290
+time_start = 130
+time_end = 145
 
 [sub_resource type="Resource" id="Wave_3"]
 script = ExtResource("10_pw")
-time_start = 390
-time_end = 410
+time_start = 200
+time_end = 215
 crowd_fraction = 1.0
 pulled_per_second = 60
 
 [sub_resource type="Resource" id="Wave_4"]
 script = ExtResource("10_pw")
-time_start = 430
-time_end = 450
+time_start = 255
+time_end = 270
 crowd_fraction = 1.0
 pulled_per_second = 60
+
+[sub_resource type="Resource" id="Wave_5"]
+script = ExtResource("10_pw")
+time_start = 285
+time_end = 300
+crowd_fraction = 1.0
+pulled_per_second = 70
 
 [node name="World" type="Node2D" unique_id=26020053]
 
@@ -184,6 +290,7 @@ script = ExtResource("99_follow")
 z_index = 2
 texture_filter = 1
 texture_repeat = 2
+use_parent_material = true
 position = Vector2(0, 32)
 texture = ExtResource("11_fs")
 region_enabled = true
@@ -239,14 +346,23 @@ shape = SubResource("Bound_shape")
 [node name="Player" parent="." unique_id=1972239113 instance=ExtResource("2_go701")]
 hp = 80.0
 maxhp = 80.0
+win_time = 300
 
 [node name="EnemySpawner" parent="." unique_id=1013572439 instance=ExtResource("3_5a7ea")]
-spawns = Array[ExtResource("4_fo5ed")]([SubResource("Spawn_1"), SubResource("Spawn_2"), SubResource("Spawn_3"), SubResource("Spawn_4"), SubResource("Spawn_5"), SubResource("Spawn_6"), SubResource("Spawn_7"), SubResource("Spawn_8"), SubResource("Spawn_9"), SubResource("Spawn_10"), SubResource("Spawn_11"), SubResource("Spawn_13"), SubResource("Spawn_14"), SubResource("Spawn_15")])
-pressure_waves = Array[ExtResource("10_pw")]([SubResource("Wave_1"), SubResource("Wave_2"), SubResource("Wave_3"), SubResource("Wave_4")])
+spawns = Array[ExtResource("4_fo5ed")]([SubResource("Spawn_1"), SubResource("Spawn_2"), SubResource("Spawn_3"), SubResource("Spawn_4"), SubResource("Spawn_5"), SubResource("Spawn_6"), SubResource("Spawn_7"), SubResource("Spawn_8"), SubResource("Spawn_9"), SubResource("Spawn_10"), SubResource("Spawn_11"), SubResource("Spawn_12"), SubResource("Spawn_13"), SubResource("Spawn_14"), SubResource("Spawn_15"), SubResource("Spawn_16"), SubResource("Spawn_17"), SubResource("Spawn_18"), SubResource("Spawn_19"), SubResource("Spawn_20"), SubResource("Spawn_21"), SubResource("Spawn_22"), SubResource("Spawn_23"), SubResource("Spawn_24")])
+pressure_waves = Array[ExtResource("10_pw")]([SubResource("Wave_1"), SubResource("Wave_2"), SubResource("Wave_3"), SubResource("Wave_4"), SubResource("Wave_5")])
+difficulty_per_cycle = 1.5
+damage_per_cycle = 0.6
+count_per_cycle = 0.5
 
 [node name="FoodStumpField" type="Node2D" parent="." unique_id=39459455]
 script = ExtResource("30_stumps")
 area_size = Vector2(3600, 240)
+
+[node name="FireflyField" type="Node2D" parent="." unique_id=487533938]
+z_index = 1
+script = ExtResource("31_fireflies")
+color = Color(1.4066768, 1.5872363, 1.2623861, 1)
 
 [node name="Loot" type="Node2D" parent="." unique_id=1105049148 groups=["loot"]]
 
