@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://bjiavm3gdgpxg" path="res://Sounds/Music/01. Slay The Evil.wav" id="10_kyxo2"]
 [ext_resource type="Script" uid="uid://djm8y6nl5j05a" path="res://Utility/pressure_wave.gd" id="10_pw"]
 [ext_resource type="Texture2D" uid="uid://d386yo75eiwtc" path="res://Textures/Sprites/Forest Side.png" id="11_fs"]
+[ext_resource type="Shader" uid="uid://ly3rgk5ju2y4" path="res://Shaders/forest_edge_sway.gdshader" id="11_fsh"]
 [ext_resource type="Script" uid="uid://dm615omebx2ud" path="res://Scenes/music_level.gd" id="12_c5t2i"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_hunter.tscn" id="13_hunter"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_decker.tscn" id="14_decker"]
@@ -24,6 +25,15 @@
 [ext_resource type="Script" uid="uid://c3s7dhh8tr5fe" path="res://Scenes/Objects/food_stump_field.gd" id="30_stumps"]
 [ext_resource type="Script" uid="uid://ympkj6a45qap" path="res://Scenes/Objects/firefly_field.gd" id="31_fireflies"]
 [ext_resource type="Script" uid="uid://epuc8air7yjw" path="res://Utility/follow_player_ground.gd" id="99_follow"]
+
+[sub_resource type="ShaderMaterial" id="ForestSway_mat"]
+shader = ExtResource("11_fsh")
+shader_parameter/edge_row = 100.0
+shader_parameter/fade_rows = 70.0
+shader_parameter/amplitude = 4.0
+shader_parameter/fps = 6.0
+shader_parameter/speed = 1.1
+shader_parameter/wavelength = 180.0
 
 [sub_resource type="RectangleShape2D" id="Bound_shape"]
 size = Vector2(200000, 872)
@@ -355,23 +365,26 @@ script = ExtResource("99_follow")
 z_index = 2
 texture_filter = 1
 texture_repeat = 2
-use_parent_material = true
+material = SubResource("ForestSway_mat")
 position = Vector2(0, 32)
 texture = ExtResource("11_fs")
 region_enabled = true
 region_rect = Rect2(0, 0, 4000, 360)
 script = ExtResource("99_follow")
+force_snap = true
 
 [node name="ForestBottom" type="Sprite2D" parent="." unique_id=1888934484]
 z_index = 2
 texture_filter = 1
 texture_repeat = 2
+material = SubResource("ForestSway_mat")
 position = Vector2(0, -8)
 texture = ExtResource("11_fs")
 flip_v = true
 region_enabled = true
 region_rect = Rect2(0, 0, 4000, 360)
 script = ExtResource("99_follow")
+force_snap = true
 
 [node name="ForestFillTop" type="ColorRect" parent="." unique_id=985897618]
 z_index = 2

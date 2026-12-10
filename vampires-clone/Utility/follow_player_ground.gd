@@ -5,6 +5,8 @@ extends Node2D
 
 @export var follow_x: bool = true
 @export var follow_y: bool = true
+## Snap to whole texture sizes even with a material (for shaders that aren't world-space).
+@export var force_snap: bool = false
 
 var _start: Vector2
 var _snap: Vector2 = Vector2.ONE
@@ -14,7 +16,7 @@ func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player")
 	_start = position
 	var sprite = self
-	if sprite is Sprite2D and sprite.material == null and sprite.texture:
+	if sprite is Sprite2D and (sprite.material == null or force_snap) and sprite.texture:
 		_snap = Vector2(sprite.texture.get_width(), sprite.texture.get_height())
 	_update()
 
