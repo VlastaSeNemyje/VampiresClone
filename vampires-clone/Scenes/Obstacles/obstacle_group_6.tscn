@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cjha3lpdvm55e"]
 
 [ext_resource type="Texture2D" uid="uid://d3n431r8ya6i1" path="res://Textures/Sprites/SwampTree3.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://c8hffttcnp7dp" path="res://Textures/Sprites/SwampTree3 leaves.png" id="leaves_SwampTree3"]
 [ext_resource type="Material" path="res://Shaders/tree_leaves.tres" id="leafmat"]
+[ext_resource type="Texture2D" uid="uid://c8hffttcnp7dp" path="res://Textures/Sprites/SwampTree3 leaves.png" id="leaves_SwampTree3"]
 
 [sub_resource type="RectangleShape2D" id="shape_t3"]
 size = Vector2(26, 38)
@@ -10,6 +10,7 @@ size = Vector2(26, 38)
 [node name="ObstacleGroup6" type="Node2D" unique_id=2031228260]
 z_index = 1
 y_sort_enabled = true
+scale = Vector2(1.5, 1.5)
 
 [node name="SwampTree3_2" type="StaticBody2D" parent="." unique_id=1283311689]
 position = Vector2(-30, -23)
@@ -20,7 +21,7 @@ collision_mask = 0
 texture = ExtResource("2")
 offset = Vector2(0, -19.5)
 
-[node name="Leaves" type="Sprite2D" parent="SwampTree3_2"]
+[node name="Leaves" type="Sprite2D" parent="SwampTree3_2" unique_id=944019495]
 material = ExtResource("leafmat")
 texture = ExtResource("leaves_SwampTree3")
 offset = Vector2(0, -19.5)

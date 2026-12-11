@@ -17,6 +17,7 @@ size = Vector2(26, 25)
 [node name="ObstacleGroup3" type="Node2D" unique_id=66696692]
 z_index = 1
 y_sort_enabled = true
+scale = Vector2(1.5, 1.5)
 
 [node name="SwampTree1_1" type="StaticBody2D" parent="." unique_id=1828333933]
 position = Vector2(-30, -24)

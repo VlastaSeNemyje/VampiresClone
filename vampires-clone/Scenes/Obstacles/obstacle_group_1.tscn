@@ -16,6 +16,7 @@ size = Vector2(32.500008, 30.625006)
 [node name="ObstacleGroup1" type="Node2D" unique_id=988399588]
 z_index = 1
 y_sort_enabled = true
+scale = Vector2(1.5, 1.5)
 
 [node name="SwampTree_2" type="StaticBody2D" parent="." unique_id=834909195]
 position = Vector2(-25, -11)
@@ -35,6 +36,7 @@ texture = ExtResource("leavestex")
 offset = Vector2(0, -12.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SwampTree_2" unique_id=2091696900]
+visible = false
 position = Vector2(5, 0.93750095)
 shape = SubResource("RectangleShape2D_6ol2x")
 
