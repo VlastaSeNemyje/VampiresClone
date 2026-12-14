@@ -214,7 +214,7 @@ func _ready():
 	_build_score_gui()
 	change_time(0)   # show the full countdown before the first second ticks
 	_build_pause_gui()
-	collision_mask |= 32   # the Obstacle layer (trees and bogs)
+	collision_mask |= 32 | 128   # the Obstacle layer (trees and bogs) and the PlayerWater layer
 	# Whip swings come in bursts: one-shot, short gap between swings of the same burst
 	whipAttackTimer.one_shot = true
 	whipAttackTimer.wait_time = 0.25

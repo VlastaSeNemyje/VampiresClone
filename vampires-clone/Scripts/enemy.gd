@@ -39,6 +39,14 @@ var slow_time_left := 0.0
 var stun_time_left := 0.0
 var _mask_before_stun := 0
 
+const WATER_LAYER := 64        # swamp water, see swamp_water.gd
+const DETOUR_TIME := 0.5       # keep walking along the shore this long after touching it
+const DETOUR_FORGET := 1.5     # after this long away from water, pick a side afresh
+var _detour_direction := Vector2.ZERO
+var _detour_time := 0.0
+var _detour_side := 0.0        # which way round the water, 0 = not chosen
+var _dry_time := 0.0
+
 # 4x4 white square used as the death-particle texture, built once and reused
 static var pixel_texture: ImageTexture
 # One material shared by every enemy (the flash amount is a per-instance shader parameter)
@@ -55,6 +63,7 @@ signal remove_from_array(object)
 
 func _ready():
 	add_to_group("enemy")
+	collision_mask |= WATER_LAYER
 	hitBox.damage = enemy_damage
 
 	if shared_flash_material == null:
@@ -88,7 +97,7 @@ func apply_stun(duration: float):
 		return
 	if stun_time_left <= 0.0:
 		_mask_before_stun = collision_mask
-		collision_mask = 0
+		collision_mask &= WATER_LAYER   # still no walking (or being pushed) onto water
 		hitBox.damage = 0
 	stun_time_left = maxf(stun_time_left, duration)
 	animated_sprite_2d.modulate = stun_tint
@@ -119,10 +128,17 @@ func _physics_process(delta):
 	knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery)
 	var direction = global_position.direction_to(player.global_position)
 	velocity = _get_move_direction() * movement_speed * slow_multiplier
+	if _detour_time > 0.0:
+		_detour_time -= delta
+		if velocity != Vector2.ZERO:
+			velocity = _detour_direction * velocity.length()
 	if stun_time_left > 0.0:
 		velocity = Vector2.ZERO
+	var walking := velocity != Vector2.ZERO
 	velocity += knockback
 	move_and_slide()
+	if walking:
+		_steer_around_water(direction, delta)
 
 	if direction.x > 0.1:
 		animated_sprite_2d.flip_h = false
@@ -130,6 +146,24 @@ func _physics_process(delta):
 		animated_sprite_2d.flip_h = true
 		
 
+# Chasing enemies walk straight at the player, so on touching water they follow its shore instead.
+func _steer_around_water(to_player: Vector2, delta: float):
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		var body := collision.get_collider() as Node
+		if body == null or not body.is_in_group("water"):
+			continue
+		var along := collision.get_normal().orthogonal()
+		if _detour_side == 0.0:
+			var lean := along.dot(to_player)
+			_detour_side = signf(lean) if absf(lean) > 0.15 else [-1.0, 1.0].pick_random()
+		_detour_direction = along * _detour_side
+		_detour_time = DETOUR_TIME
+		_dry_time = 0.0
+		return
+	_dry_time += delta
+	if _dry_time > DETOUR_FORGET:
+		_detour_side = 0.0
 
 
 func flash_white():

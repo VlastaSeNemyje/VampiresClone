@@ -4,7 +4,7 @@ extends Node2D
 ## Add one FoodStumpField node to a world scene and tune it in the Inspector.
 
 const STUMP = preload("res://Scenes/Objects/food_stump.tscn")
-const BLOCKING_LAYERS := 16 | 32   # walls / level bounds and obstacles (trees, bogs)
+const BLOCKING_LAYERS := 16 | 32 | 64   # walls / level bounds, obstacles (trees, bogs) and water
 
 ## Seconds between two stump spawns.
 @export var spawn_interval: float = 35.0

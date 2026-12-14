@@ -130,6 +130,8 @@ func _spawn_cycle(cycle: int, cycle_time: int, alive: int) -> int:
 				enemy_spawn.global_position = get_random_position(0.0, sides[counter % sides.size()])
 			else:
 				enemy_spawn.global_position = get_random_position()
+			# group and surround offsets can land in water
+			enemy_spawn.global_position = _on_land(enemy_spawn.global_position)
 			enemy_spawn.set_meta("difficulty", mult)
 			add_child(enemy_spawn)
 			if enemy_spawn.has_method("apply_difficulty"):
@@ -204,4 +206,9 @@ func get_random_position(forward_chance = -1.0, forced_side = ""):
 			
 	var x_spawm = randf_range(spawn_pos1.x, spawn_pos2.x)
 	var y_spawn = randf_range(spawn_pos1.y, spawn_pos2.y)
-	return Vector2 (x_spawm, y_spawn)
+	return _on_land(Vector2 (x_spawm, y_spawn))
+
+# Worlds with swamp water (swamp_water.gd) keep enemies from appearing in it
+func _on_land(pos: Vector2) -> Vector2:
+	var water = get_tree().get_first_node_in_group("water_field")
+	return pos if water == null else water.nearest_land(pos)
