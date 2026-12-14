@@ -265,10 +265,10 @@ var slow_multiplier := 1.0
 var slow_time_left := 0.0
 
 # A new slow while already slowed keeps the stronger and the longer one, they do not stack.
-func apply_slow(multiplier: float, duration: float) -> void:
+func apply_slow(multiplier: float, duration: float, tint: Color = SLOW_TINT) -> void:
 	slow_multiplier = multiplier if slow_time_left <= 0.0 else minf(slow_multiplier, multiplier)
 	slow_time_left = maxf(slow_time_left, duration)
-	animated_sprite_2d.self_modulate = SLOW_TINT
+	animated_sprite_2d.self_modulate = tint
 
 func _physics_process(delta):
 	if slow_time_left > 0.0:
@@ -331,6 +331,17 @@ func attack():
 
 func _on_hurt_box_hurt(damage, _angle, _knockback):
 	hp -= clamp(damage-armor, 1.0, 999.0)
+	healthBar.max_value = maxhp
+	healthBar.value = hp
+	if hp <= 0:
+		death()
+
+
+# Steady health loss that ignores armor (the Light Master's cone).
+func drain_health(amount: float) -> void:
+	if deathPanel.visible:
+		return
+	hp -= amount
 	healthBar.max_value = maxhp
 	healthBar.value = hp
 	if hp <= 0:

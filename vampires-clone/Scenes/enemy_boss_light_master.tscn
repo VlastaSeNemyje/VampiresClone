@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://cs3mtmo48llk"]
+
+[ext_resource type="Script" uid="uid://lib4nq1gkt4s" path="res://Scripts/light_master.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://jh82lqy53qmj" path="res://Textures/Sprites/MiniPeasant.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_hurt"]
+[ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_hit"]
+[ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_snd"]
+[ext_resource type="Texture2D" uid="uid://cu7ighk3w632k" path="res://Textures/Sprites/Boss2 cone.png" id="6_cone"]
+[ext_resource type="Texture2D" uid="uid://ceqkjud1vms3l" path="res://Textures/Sprites/BarHealthBcg.png" id="9_barbg"]
+[ext_resource type="Texture2D" uid="uid://dknonegagoxct" path="res://Textures/Sprites/BarHealth.png" id="10_bar"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("2_tex")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("2_tex")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_run"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(22, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(18, 22)
+
+[node name="Boss2_LightMaster" type="CharacterBody2D" unique_id=1018087913]
+z_index = 1
+collision_layer = 5
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+cone_texture = ExtResource("6_cone")
+cone_width = 60.0
+caught_length = 120.0
+escape_time = 0.3
+recatch_delay = 1.0
+movement_speed = 16
+hp = 2500
+experience = 50.0
+enemy_damage = 20
+scales_with_difficulty = false
+can_be_stunned = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1655834610]
+texture_filter = 1
+position = Vector2(0, -18)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_run")
+animation = &"run"
+autoplay = "run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2136531324]
+visible = false
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="HurtBox" parent="." unique_id=2050777134 instance=ExtResource("3_hurt")]
+visible = false
+collision_layer = 4
+collision_mask = 4
+HurtBoxType = 1
+
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=486513834]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitBox" parent="." unique_id=1653485397 instance=ExtResource("4_hit")]
+visible = false
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=839422151]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1210613925]
+offset_left = -12.0
+offset_top = 7.0
+offset_right = 20.0
+offset_bottom = 15.0
+scale = Vector2(0.76, 0.2625366)
+mouse_filter = 2
+value = 100.0
+texture_under = ExtResource("9_barbg")
+texture_progress = ExtResource("10_bar")
+
+[node name="snd_hit" type="AudioStreamPlayer2D" parent="." unique_id=334932175]
+stream = ExtResource("5_snd")
+bus = &"AttackVFX"
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+
+[editable path="HurtBox"]
+[editable path="HitBox"]
