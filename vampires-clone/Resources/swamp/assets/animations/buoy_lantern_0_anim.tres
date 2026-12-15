@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=10 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://63omikfv6v2v"]
 
-[ext_resource type="Texture2D" path="buoy_lantern_0_anim.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://b4gow2bjmen4d" path="res://Resources/swamp/assets/animations/buoy_lantern_0_anim.png" id="1"]
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("1")
@@ -61,7 +61,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("f7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 8.33
 }]

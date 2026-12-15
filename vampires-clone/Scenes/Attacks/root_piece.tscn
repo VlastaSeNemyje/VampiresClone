@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dasp0y8cvdye6"]
 
 [ext_resource type="Script" uid="uid://c2vfgscklsbwy" path="res://Scenes/Attacks/root_piece.gd" id="1_piece"]
-[ext_resource type="Texture2D" uid="uid://cy133liey0vjo" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="2_sheet"]
+[ext_resource type="Texture2D" uid="uid://qxoy1ep6064k" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3vf0b"]
 atlas = ExtResource("2_sheet")
@@ -62,7 +62,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hjtv4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"attack",
 "speed": 8.0
 }]

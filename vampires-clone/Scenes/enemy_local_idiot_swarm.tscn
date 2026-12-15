@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://da2jqs08tq6is"]
 
-[ext_resource type="Script" path="res://Scenes/local_idiot_swarm.gd" id="1_s"]
-[ext_resource type="PackedScene" path="res://Scenes/enemy_local_idiot.tscn" id="2_s"]
+[ext_resource type="Script" uid="uid://c8lrkqxefiq0k" path="res://Scenes/local_idiot_swarm.gd" id="1_s"]
+[ext_resource type="PackedScene" uid="uid://b4sbgkrc1h8j0" path="res://Scenes/enemy_local_idiot.tscn" id="2_s"]
 
-[node name="LocalIdiotSwarm" type="Node2D"]
+[node name="LocalIdiotSwarm" type="Node2D" unique_id=744587551]
 script = ExtResource("1_s")
 idiot_scene = ExtResource("2_s")

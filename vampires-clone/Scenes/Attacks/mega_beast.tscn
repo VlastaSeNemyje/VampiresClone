@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b622b3inivdys"]
 
 [ext_resource type="Script" uid="uid://dcm5feh68j734" path="res://Scenes/Attacks/mega_beast.gd" id="1_beast"]
-[ext_resource type="Texture2D" uid="uid://dyeo7d47l4jf1" path="res://Textures/Sprites/Megakanec.png" id="2_vlaee"]
+[ext_resource type="Texture2D" uid="uid://dumqfgevnie7n" path="res://Textures/Sprites/Megakanec.png" id="2_vlaee"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u1ib4"]
 atlas = ExtResource("2_vlaee")
@@ -41,7 +41,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uw8hb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 8.0
 }]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://din6gagt37tmk"]
 
 [ext_resource type="Script" uid="uid://ciw33s7l5lfbk" path="res://Scripts/grain.gd" id="1_g"]
-[ext_resource type="Texture2D" uid="uid://bdy86q0irosxp" path="res://Textures/Sprites/Grain.png" id="2_g"]
+[ext_resource type="Texture2D" uid="uid://c3rpsy36xlr5v" path="res://Textures/Sprites/Grain.png" id="2_g"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_g"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_g"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_g"]
@@ -30,7 +30,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 6.0
 }]

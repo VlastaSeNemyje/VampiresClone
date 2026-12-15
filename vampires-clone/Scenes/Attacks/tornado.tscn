@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cnj0iwo35klfr"]
 
 [ext_resource type="Script" uid="uid://bd2v1nse26fwa" path="res://Scenes/Attacks/tornado.gd" id="1_pgy2e"]
-[ext_resource type="Texture2D" uid="uid://dd33t31e2fslu" path="res://Textures/Sprites/1791015627985.png" id="2_pgy2e"]
+[ext_resource type="Texture2D" uid="uid://wrmo3dtwy1rr" path="res://Textures/Sprites/1791015627985.png" id="2_pgy2e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_adlw0"]
 atlas = ExtResource("2_pgy2e")
@@ -13,7 +13,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_adlw0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]

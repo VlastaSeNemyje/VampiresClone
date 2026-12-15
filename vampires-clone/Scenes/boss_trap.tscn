@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d2im6ww1n8c51"]
 
-[ext_resource type="Script" path="res://Scenes/boss_trap.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cdkwigj153kws" path="res://Scenes/boss_trap.gd" id="1_script"]
 
-[node name="BossTrap" type="Node2D"]
+[node name="BossTrap" type="Node2D" unique_id=1632966130]
 texture_filter = 1
 script = ExtResource("1_script")

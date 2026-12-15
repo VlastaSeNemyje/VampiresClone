@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cdt0vfoh7p0cp"]
 
 [ext_resource type="Script" uid="uid://b1t3flr4tf40w" path="res://Scripts/enemy.gd" id="1_y7o25"]
-[ext_resource type="Texture2D" uid="uid://bmcjvswarlwq" path="res://Textures/Sprites/Gerald2.png" id="2_y7o25"]
+[ext_resource type="Texture2D" uid="uid://dhfpayflu8y2u" path="res://Textures/Sprites/Gerald2.png" id="2_y7o25"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_8gm1n"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_dmj6y"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_w6aey"]
@@ -51,7 +51,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nnhoc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 8.0
 }]

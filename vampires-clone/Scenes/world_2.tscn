@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://djm8y6nl5j05a" path="res://Utility/pressure_wave.gd" id="10_pw"]
 [ext_resource type="Script" uid="uid://dm615omebx2ud" path="res://Scenes/music_level.gd" id="12_c5t2i"]
 [ext_resource type="Script" uid="uid://c3s7dhh8tr5fe" path="res://Scenes/Objects/food_stump_field.gd" id="30_stumps"]
-[ext_resource type="Script" path="res://Scenes/Obstacles/swamp_water.gd" id="31_water"]
+[ext_resource type="Script" uid="uid://b8pbvcqfe08ly" path="res://Scenes/Obstacles/swamp_water.gd" id="31_water"]
 [ext_resource type="Script" uid="uid://epuc8air7yjw" path="res://Utility/follow_player_ground.gd" id="99_follow"]
 
 [sub_resource type="Resource" id="Spawn_1"]

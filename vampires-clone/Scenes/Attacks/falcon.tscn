@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cj5b6a12fx70t"]
 
 [ext_resource type="Script" uid="uid://dbmd6ohv7iqt6" path="res://Scenes/Attacks/falcon.gd" id="1_a616w"]
-[ext_resource type="Texture2D" uid="uid://ceieqvls44ljn" path="res://Textures/Sprites/Weapons/Raven.png" id="2_a616w"]
+[ext_resource type="Texture2D" uid="uid://b8221w4p3hed5" path="res://Textures/Sprites/Weapons/Raven.png" id="2_a616w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a616w"]
 atlas = ExtResource("2_a616w")
@@ -29,7 +29,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a616w")
 }],
-"loop": true,
+"loop": 1,
 "name": &"attack",
 "speed": 5.0
 }, {
@@ -46,7 +46,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lq748")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 10.0
 }]

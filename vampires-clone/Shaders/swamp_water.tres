@@ -1,8 +1,14 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bmrth5v5or5ma"]
 
-[ext_resource type="Shader" path="res://Shaders/swamp_water.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://Textures/Tiles/Tileswamp reflection.png" id="2_refl"]
+[ext_resource type="Shader" uid="uid://c2g3tnkriw1rp" path="res://Shaders/swamp_water.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://bfwolepcluyyn" path="res://Textures/Tiles/Tileswamp reflection.png" id="2_refl"]
 
 [resource]
 shader = ExtResource("1_shader")
 shader_parameter/reflection_tex = ExtResource("2_refl")
+shader_parameter/water_color = Color(0.4353, 0.3608, 0.1882, 1)
+shader_parameter/fps = 4.0
+shader_parameter/speed = 1.6
+shader_parameter/row_phase = 0.35
+shader_parameter/amplitude = 2.0
+shader_parameter/drift = 1.0

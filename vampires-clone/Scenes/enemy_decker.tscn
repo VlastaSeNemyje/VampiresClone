@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ctuyimkkv81qa"]
 
-[ext_resource type="Script" path="res://Scripts/decker.gd" id="1_b"]
+[ext_resource type="Script" uid="uid://45v3dwemj3po" path="res://Scripts/decker.gd" id="1_b"]
 [ext_resource type="Texture2D" uid="uid://cw8f758kvkxae" path="res://Resources/MinifolksVillagers/Without Outline/MiniOldWoman.png" id="2_b"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_b"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_b"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_b"]
-[ext_resource type="PackedScene" path="res://Scenes/drone.tscn" id="6_b"]
+[ext_resource type="PackedScene" uid="uid://cppicixulw5ov" path="res://Scenes/drone.tscn" id="6_b"]
 [ext_resource type="Texture2D" uid="uid://bko7wbcgafca4" path="res://Textures/Sprites/Dron_light.png" id="7_light"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
@@ -53,7 +53,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 8.0
 }]
@@ -71,7 +71,7 @@ size = Vector2(8.5, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x"]
 size = Vector2(5, 18)
 
-[node name="Decker" type="CharacterBody2D"]
+[node name="Decker" type="CharacterBody2D" unique_id=402588301]
 z_index = 1
 scale = Vector2(0.7, 0.7)
 collision_layer = 5
@@ -82,27 +82,26 @@ drone_scene = ExtResource("6_b")
 movement_speed = 10
 hp = 25
 experience = 30
-enemy_damage = 1
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=764480685]
 position = Vector2(-1, -12)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_b")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="HandLight" type="Sprite2D" parent="."]
+[node name="HandLight" type="Sprite2D" parent="." unique_id=890874852]
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(6, 6)
 texture = ExtResource("7_light")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001217459]
 visible = false
 position = Vector2(0, 2)
 scale = Vector2(0.7948588, -0.34724367)
 shape = SubResource("CapsuleShape2D_b")
 
-[node name="HurtBox" parent="." instance=ExtResource("3_b")]
+[node name="HurtBox" parent="." unique_id=1648561975 instance=ExtResource("3_b")]
 visible = false
 position = Vector2(-1, 5.0000005)
 scale = Vector2(1.2, 0.84)
@@ -110,21 +109,21 @@ collision_layer = 4
 collision_mask = 4
 HurtBoxType = 1
 
-[node name="CollisionShape2D" parent="HurtBox" index="0"]
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=486513834]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_h")
 
-[node name="HitBox" parent="." instance=ExtResource("4_b")]
+[node name="HitBox" parent="." unique_id=1863030356 instance=ExtResource("4_b")]
 position = Vector2(0, 3.0000002)
 scale = Vector2(0.8963902, 0.59324384)
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D" parent="HitBox" index="0"]
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=839422151]
 position = Vector2(-0.5, -1)
 shape = SubResource("RectangleShape2D_x")
 
-[node name="snd_hit" type="AudioStreamPlayer2D" parent="."]
+[node name="snd_hit" type="AudioStreamPlayer2D" parent="." unique_id=1853256552]
 stream = ExtResource("5_b")
 bus = &"AttackVFX"
 

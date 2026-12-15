@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cb1tx2oy7m43p"]
 
-[ext_resource type="Script" path="res://Scenes/Attacks/plague_attack.gd" id="1_plague"]
-[ext_resource type="Texture2D" path="res://Textures/Sprites/Weapons/Plague.png" id="2_plague"]
+[ext_resource type="Script" uid="uid://bl5ayljoij7ph" path="res://Scenes/Attacks/plague_attack.gd" id="1_plague"]
+[ext_resource type="Texture2D" uid="uid://448msiuovx0l" path="res://Textures/Sprites/Weapons/Plague.png" id="2_plague"]
 
-[node name="Plague" type="Node2D"]
+[node name="Plague" type="Node2D" unique_id=1419528302]
 top_level = true
 z_index = 1
 script = ExtResource("1_plague")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=755703344]
 z_index = 1
 texture = ExtResource("2_plague")

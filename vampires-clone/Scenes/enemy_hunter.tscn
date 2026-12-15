@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ba4hw1xamrr3g"]
 
-[ext_resource type="Script" path="res://Scripts/hunter.gd" id="1_b"]
+[ext_resource type="Script" uid="uid://b5jl7rmpee85x" path="res://Scripts/hunter.gd" id="1_b"]
 [ext_resource type="Texture2D" uid="uid://d1ch5bfc3fp5w" path="res://Resources/Original/Without Outline/MiniHunter.png" id="2_b"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_b"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_b"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_b"]
-[ext_resource type="PackedScene" path="res://Scenes/hunter_net.tscn" id="6_b"]
+[ext_resource type="PackedScene" uid="uid://dmiwd5cy0v8um" path="res://Scenes/hunter_net.tscn" id="6_b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("2_b")
@@ -52,7 +52,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 8.0
 }]
@@ -67,7 +67,7 @@ size = Vector2(8.5, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x"]
 size = Vector2(5, 18)
 
-[node name="Hunter" type="CharacterBody2D"]
+[node name="Hunter" type="CharacterBody2D" unique_id=1210814162]
 z_index = 1
 scale = Vector2(0.7, 0.7)
 collision_layer = 5
@@ -80,20 +80,20 @@ hp = 35
 experience = 40
 enemy_damage = 10
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1081662830]
 position = Vector2(-1, -12)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_b")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=547517319]
 visible = false
 position = Vector2(0, 2)
 scale = Vector2(0.7948588, -0.34724367)
 shape = SubResource("CapsuleShape2D_b")
 
-[node name="HurtBox" parent="." instance=ExtResource("3_b")]
+[node name="HurtBox" parent="." unique_id=113209726 instance=ExtResource("3_b")]
 visible = false
 position = Vector2(-1, 5.0000005)
 scale = Vector2(1.2, 0.84)
@@ -101,21 +101,21 @@ collision_layer = 4
 collision_mask = 4
 HurtBoxType = 1
 
-[node name="CollisionShape2D" parent="HurtBox" index="0"]
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=486513834]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_h")
 
-[node name="HitBox" parent="." instance=ExtResource("4_b")]
+[node name="HitBox" parent="." unique_id=925117317 instance=ExtResource("4_b")]
 position = Vector2(0, 3.0000002)
 scale = Vector2(0.8963902, 0.59324384)
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D" parent="HitBox" index="0"]
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=839422151]
 position = Vector2(-0.5, -1)
 shape = SubResource("RectangleShape2D_x")
 
-[node name="snd_hit" type="AudioStreamPlayer2D" parent="."]
+[node name="snd_hit" type="AudioStreamPlayer2D" parent="." unique_id=670016531]
 stream = ExtResource("5_b")
 bus = &"AttackVFX"
 

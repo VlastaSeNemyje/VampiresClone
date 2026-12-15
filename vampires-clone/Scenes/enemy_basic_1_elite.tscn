@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c8m2k4v7r1d3w"]
+[gd_scene format=3 uid="uid://bu6skret4gpyd"]
 
 [ext_resource type="Script" uid="uid://b1t3flr4tf40w" path="res://Scripts/enemy.gd" id="1_y7o25"]
 [ext_resource type="Texture2D" uid="uid://dhfpayflu8y2u" path="res://Textures/Sprites/Gerald2.png" id="2_y7o25"]
@@ -51,7 +51,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nnhoc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 8.0
 }]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://donbyvqoobgj0"]
 
-[ext_resource type="Texture2D" uid="uid://3xtk72gl8dyr" path="res://Textures/Sprites/Weapons/Arrow.png" id="1_ehlc7"]
+[ext_resource type="Texture2D" uid="uid://cbee685w8evp2" path="res://Textures/Sprites/Weapons/Arrow.png" id="1_ehlc7"]
 [ext_resource type="Script" uid="uid://b5tjl2qp00vuj" path="res://Scenes/Attacks/arrow_attack.gd" id="1_ijrjh"]
 [ext_resource type="AudioStream" uid="uid://c2cjh1hrm4ni0" path="res://Sounds/VFX/sound.wav" id="3_8cr2x"]
 

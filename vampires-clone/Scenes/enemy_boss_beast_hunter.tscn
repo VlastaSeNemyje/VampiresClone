@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_hurt"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_hit"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_snd"]
-[ext_resource type="PackedScene" path="res://Scenes/boss_trap.tscn" id="6_trap"]
+[ext_resource type="PackedScene" uid="uid://d2im6ww1n8c51" path="res://Scenes/boss_trap.tscn" id="6_trap"]
 [ext_resource type="Texture2D" uid="uid://bwfq5ss7qxgp1" path="res://Textures/Sprites/BossHunter trap.png" id="7_trapart"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_hunter.tscn" id="8_hunter"]
 [ext_resource type="Texture2D" uid="uid://ceqkjud1vms3l" path="res://Textures/Sprites/BarHealthBcg.png" id="9_barbg"]
@@ -82,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 8.0
 }, {
@@ -105,7 +105,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_free5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run_free",
 "speed": 8.0
 }]

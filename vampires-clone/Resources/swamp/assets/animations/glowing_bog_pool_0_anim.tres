@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=10 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cbefu00ibj6hv"]
 
-[ext_resource type="Texture2D" path="glowing_bog_pool_0_anim.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bey0p1gg7u4m5" path="res://Resources/swamp/assets/animations/glowing_bog_pool_0_anim.png" id="1"]
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("1")
@@ -61,7 +61,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("f7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 8.33
 }]

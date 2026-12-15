@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d18s7xf8jgdu7"]
 
 [ext_resource type="Script" uid="uid://dkact2a2khtic" path="res://Scenes/Attacks/whip_attack.gd" id="1_8sbgr"]
-[ext_resource type="Texture2D" uid="uid://ccgreo03rpgw1" path="res://Textures/Sprites/Weapons/Whip.png" id="2_8sbgr"]
+[ext_resource type="Texture2D" uid="uid://cexgwwb5a04p4" path="res://Textures/Sprites/Weapons/Whip.png" id="2_8sbgr"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="3_1jls4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1jls4"]
@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1jls4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]

@@ -1,8 +1,13 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://24ld8e5bhu5a"]
 
-[ext_resource type="Shader" path="res://Shaders/bog_water.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://cymn633mkdynh" path="res://Shaders/bog_water.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" uid="uid://bb4tkt8lxvj8n" path="res://Textures/Sprites/SwampBog2reflection.png" id="2_refl"]
 
 [resource]
 shader = ExtResource("1_shader")
 shader_parameter/reflection_tex = ExtResource("2_refl")
+shader_parameter/water_color = Color(0.192, 0.173, 0.086, 1)
+shader_parameter/fps = 2.5
+shader_parameter/speed = 1.3
+shader_parameter/row_phase = 0.9
+shader_parameter/amplitude = 1.0

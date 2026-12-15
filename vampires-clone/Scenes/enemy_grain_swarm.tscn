@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dk547x0egyrys"]
 
 [ext_resource type="Script" uid="uid://k4jf51j61qq8" path="res://Scenes/grain_swarm.gd" id="1_s"]
-[ext_resource type="PackedScene" path="res://Scenes/enemy_grain.tscn" id="2_s"]
+[ext_resource type="PackedScene" uid="uid://din6gagt37tmk" path="res://Scenes/enemy_grain.tscn" id="2_s"]
 
 [node name="ViscousGrainSwarm" type="Node2D" unique_id=1809060802]
 script = ExtResource("1_s")

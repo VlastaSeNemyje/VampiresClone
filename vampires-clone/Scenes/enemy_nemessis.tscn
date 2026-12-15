@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dtjcqag7tov5s"]
 
 [ext_resource type="Script" uid="uid://b1t3flr4tf40w" path="res://Scripts/enemy.gd" id="1_8tnnv"]
-[ext_resource type="Texture2D" uid="uid://ciig711ipnsnt" path="res://Textures/Sprites/Gerald.png" id="2_tlr2o"]
-[ext_resource type="Texture2D" uid="uid://cy133liey0vjo" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="3_jrm2m"]
+[ext_resource type="Texture2D" uid="uid://ba7tm4kve108x" path="res://Textures/Sprites/Gerald.png" id="2_tlr2o"]
+[ext_resource type="Texture2D" uid="uid://qxoy1ep6064k" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="3_jrm2m"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="4_ut41k"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="5_togjt"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="6_bbxho"]
@@ -94,7 +94,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_haro7")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hit",
 "speed": 8.0
 }, {
@@ -129,7 +129,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4jyny")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hit_dead",
 "speed": 8.0
 }, {
@@ -146,7 +146,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_auwsv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 8.0
 }]
@@ -168,11 +168,11 @@ collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_8tnnv")
 movement_speed = 150
-scales_with_difficulty = false
 hp = 99999
 knockback_recovery = 99999.0
 experience = 100
 enemy_damage = 20
+scales_with_difficulty = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1289113278]
 scale = Vector2(0.7, 0.7)

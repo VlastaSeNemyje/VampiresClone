@@ -42,7 +42,7 @@ offset_bottom = 116.0
 text = "Name"
 horizontal_alignment = 1
 
-[node name="lbl_highscore" type="Label" parent="."]
+[node name="lbl_highscore" type="Label" parent="." unique_id=1635668043]
 layout_mode = 0
 offset_top = 118.0
 offset_right = 100.0

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjp02yiwpu1s5"]
 
-[ext_resource type="Texture2D" uid="uid://cy133liey0vjo" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="1_rytvw"]
+[ext_resource type="Texture2D" uid="uid://qxoy1ep6064k" path="res://Textures/Sprites/Weapons/Roots_icon.png" id="1_rytvw"]
 [ext_resource type="Script" uid="uid://ckwbs006geh81" path="res://Scenes/Enemy/death.gd" id="2_mkry7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mkry7"]
@@ -62,7 +62,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dexhw")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 10.0
 }]

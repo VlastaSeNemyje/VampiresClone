@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2n8qcp4rkeel"]
 
 [ext_resource type="Script" uid="uid://1mybx67s2og6" path="res://Scenes/Attacks/kanec_attack.gd" id="1_kanec"]
-[ext_resource type="Texture2D" uid="uid://beodtmfboviyi" path="res://Textures/Sprites/VFX/Kanec.png" id="2_vjrup"]
+[ext_resource type="Texture2D" uid="uid://b2kaslvo6uwby" path="res://Textures/Sprites/VFX/Kanec.png" id="2_vjrup"]
 [ext_resource type="AudioStream" uid="uid://7rapib85x3un" path="res://Sounds/VFX/Kanec.wav" id="3_7nbvn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7nbvn"]
@@ -35,7 +35,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qghlf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 10.0
 }]
