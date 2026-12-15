@@ -23,4 +23,4 @@ material = SubResource("ShaderMaterial_pool")
 position = Vector2(1, 1)
 polygon = PackedVector2Array(-2000, -2000, 2000, -2000, 2000, 2000, -2000, 2000)
 script = ExtResource("3_script")
-follow_speed = 0.2
+follow_speed = 0.4

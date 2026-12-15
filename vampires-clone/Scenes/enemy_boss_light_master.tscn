@@ -75,9 +75,9 @@ collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_script")
 cone_texture = ExtResource("6_cone")
-cone_width = 60.0
+cone_width = 45.0
+sweep_speed = 3.0
 caught_length = 120.0
-escape_time = 0.3
 recatch_delay = 1.0
 movement_speed = 16
 hp = 2500
@@ -93,6 +93,7 @@ scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_run")
 animation = &"run"
 autoplay = "run"
+frame_progress = 0.4687997
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2136531324]
 visible = false

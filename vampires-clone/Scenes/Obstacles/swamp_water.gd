@@ -18,6 +18,10 @@ const GAP := 3                 # minimum number of dry cells between two patches
 const LOAD_RADIUS := 1         # chunks built in every direction around the player
 const TILESET_TEXTURE := preload("res://Textures/Tiles/Tileswamp.png")
 const REFLECTION_MATERIAL := preload("res://Shaders/swamp_water.tres")   # animates the water
+const LEAF_TEXTURE := preload("res://Textures/Sprites/Swamp leaf.png")
+const LEAF_SHADER := preload("res://Shaders/swamp_leaf.gdshader")   # sways every leaf on the GPU
+const CELLS_PER_STEP := 300    # cells turned into tiles per frame, so a new chunk does not make a hitch
+const LEAF_CHANCE := 0.12      # share of open water cells that get a leaf
 const GROUND_COLOR := Color8(59, 71, 41)   # the green of the tile set, made see-through
 const WATER_COLOR := Color8(111, 92, 48)
 const INNER_ROW := 12          # atlas row holding the four inner corners made in code
@@ -50,10 +54,15 @@ var _tile_set: TileSet
 var _center := Vector2i.ZERO
 var _queue: Array[Vector2i] = []   # chunks waiting to be built, nearest first
 var _pending := false
+var _player: Node2D
+var _leaf_material: ShaderMaterial
+var _job: Dictionary = {}   # the chunk being filled with tiles: chunk, node, tiles, cells, list, next
 
 func _ready():
 	add_to_group("water_field")
 	_tile_set = _build_tile_set()
+	_leaf_material = ShaderMaterial.new()
+	_leaf_material.shader = LEAF_SHADER
 	_rebuild()
 
 func _process(_delta):
@@ -78,18 +87,20 @@ func _rebuild():
 		node.queue_free()
 	_nodes.clear()
 	_cells.clear()
+	_job = {}
 	_center = _player_chunk()
 	_update_chunks()
-	while not _queue.is_empty():   # nothing is on screen yet, so build it all at once
-		_build_step()
+	while not _queue.is_empty() or not _job.is_empty():   # nothing is on screen yet, so build it all at once
+		_build_step(true)
 
 func _player_chunk() -> Vector2i:
 	if Engine.is_editor_hint():
 		return Vector2i.ZERO
-	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player == null:
-		return Vector2i.ZERO
-	return Vector2i((to_local(player.global_position) / (CELL * CHUNK)).floor())
+	if not is_instance_valid(_player):
+		_player = get_tree().get_first_node_in_group("player") as Node2D
+		if _player == null:
+			return Vector2i.ZERO
+	return Vector2i((to_local(_player.global_position) / (CELL * CHUNK)).floor())
 
 # Frees what is out of range and queues what is missing.
 func _update_chunks():
@@ -97,6 +108,8 @@ func _update_chunks():
 		if _distance(chunk) > LOAD_RADIUS:
 			_nodes[chunk].queue_free()
 			_nodes.erase(chunk)
+			if not _job.is_empty() and _job.chunk == chunk:
+				_job = {}
 	for chunk in _cells.keys():   # a layout can be remade from the seed, so keep only nearby ones
 		if _distance(chunk) > LOAD_RADIUS + 1:
 			_cells.erase(chunk)
@@ -110,7 +123,10 @@ func _update_chunks():
 
 # One piece of work per frame (a layout, or the nodes of a chunk), so walking does not stutter.
 # New chunks are about a chunk away, far off screen, so a few frames of delay go unseen.
-func _build_step():
+func _build_step(all_at_once := false):
+	if not _job.is_empty():
+		_fill_tiles(all_at_once)
+		return
 	if _queue.is_empty():
 		return
 	var chunk := _queue[0]
@@ -126,7 +142,10 @@ func _distance(chunk: Vector2i) -> int:
 # --- Questions other scripts ask ---
 
 func is_water(world_pos: Vector2) -> bool:
-	return _has_cell(Vector2i((to_local(world_pos) / CELL).floor()))
+	return _has_cell(_cell_at(world_pos))
+
+func _cell_at(world_pos: Vector2) -> Vector2i:
+	return Vector2i((to_local(world_pos) / CELL).floor())
 
 ## `world_pos` if it is dry, with a cell of room around it, otherwise the closest such spot.
 func nearest_land(world_pos: Vector2) -> Vector2:
@@ -140,9 +159,10 @@ func nearest_land(world_pos: Vector2) -> Vector2:
 	return world_pos
 
 func _is_dry(world_pos: Vector2) -> bool:
-	for x in [-CELL, 0, CELL]:
-		for y in [-CELL, 0, CELL]:
-			if is_water(world_pos + Vector2(x, y)):
+	var cell := _cell_at(world_pos)   # a step of one cell lands exactly on the neighbouring cell
+	for x in range(-1, 2):
+		for y in range(-1, 2):
+			if _has_cell(cell + Vector2i(x, y)):
 				return false
 	return true
 
@@ -273,13 +293,32 @@ func _build_chunk(chunk: Vector2i):
 	tiles.material = REFLECTION_MATERIAL
 	tiles.collision_enabled = false    # the merged bodies below do the blocking
 	tiles.navigation_enabled = false
+	tiles.rendering_quadrant_size = 32   # fewer, bigger draw pieces
 	node.add_child(tiles)
+	_job = {"chunk": chunk, "node": node, "tiles": tiles, "cells": cells, "list": cells.keys(), "next": 0}
+
+# Sets the tiles of the current chunk, a slice per frame, then adds the leaves and the collision.
+func _fill_tiles(all_at_once: bool):
+	var cells: Dictionary = _job.cells
+	var list: Array = _job.list
+	var tiles: TileMapLayer = _job.tiles
+	var chunk: Vector2i = _job.chunk
 	var origin := chunk * CHUNK
-	for cell in cells:
+	var i: int = _job.next
+	var stop := list.size() if all_at_once else mini(i + CELLS_PER_STEP, list.size())
+	while i < stop:
+		var cell: Vector2i = list[i]
 		for qx in 2:
 			for qy in 2:
 				var quad: Vector2i = (cell - origin) * 2 + Vector2i(qx, qy)
 				tiles.set_cell(quad, 0, _atlas_coords(cells, cell, qx, qy))
+		i += 1
+	_job.next = i
+	if i < list.size():
+		return
+	var node: Node2D = _job.node
+	_job = {}
+	_add_leaves(node, cells, origin, chunk)
 
 	var rects := _merge_cells(cells, origin)
 	var shapes: Array[RectangleShape2D] = []   # shared by both bodies
@@ -289,6 +328,47 @@ func _build_chunk(chunk: Vector2i):
 		shapes.append(shape)
 	_add_body(node, rects, shapes, WATER_LAYER, Vector2.ZERO)           # enemies and stumps
 	_add_body(node, rects, shapes, PLAYER_WATER_LAYER, PLAYER_SHIFT)    # the player
+
+# Scatters leaves over open water (cells with water on all sides) that drift gently side to side.
+func _add_leaves(node: Node2D, cells: Dictionary, origin: Vector2i, chunk: Vector2i):
+	if Engine.is_editor_hint():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([_seed, chunk.x, chunk.y, "leaves"])
+	var positions: Array[Vector2] = []
+	var customs: Array[Color] = []
+	for cell in cells:
+		var open := true
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				if not cells.has(cell + Vector2i(dx, dy)):
+					open = false
+		if not open or rng.randf() > LEAF_CHANCE:
+			continue
+		var pos := Vector2((cell - origin) * CELL) + Vector2.ONE * CELL * 0.5
+		var rot := rng.randf_range(-0.4, 0.4)
+		var sway := rng.randf_range(2.0, 4.0)
+		var time := rng.randf_range(2.5, 4.5)
+		positions.append(pos)
+		customs.append(Color(sway, time * 4.0, rng.randf(), rot))   # sway, seconds per swing, phase, rotation
+	if positions.is_empty():
+		return
+	var quad := QuadMesh.new()
+	quad.size = LEAF_TEXTURE.get_size()
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_2D
+	multimesh.use_custom_data = true
+	multimesh.mesh = quad
+	multimesh.instance_count = positions.size()
+	for i in positions.size():
+		multimesh.set_instance_transform_2d(i, Transform2D(0.0, positions[i]))
+		multimesh.set_instance_custom_data(i, customs[i])
+	var leaves := MultiMeshInstance2D.new()
+	leaves.multimesh = multimesh
+	leaves.texture = LEAF_TEXTURE
+	leaves.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	leaves.material = _leaf_material
+	node.add_child(leaves)
 
 func _add_body(node: Node2D, rects: Array[Rect2i], shapes: Array[RectangleShape2D], layer: int, shift: Vector2):
 	var body := StaticBody2D.new()
