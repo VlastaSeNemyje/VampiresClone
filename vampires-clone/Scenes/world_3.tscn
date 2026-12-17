@@ -445,8 +445,10 @@ damage_per_cycle = 0.6
 count_per_cycle = 0.5
 
 [node name="FoodStumpField" type="Node2D" parent="." unique_id=39459455]
+position = Vector2(0, 11.5)
 script = ExtResource("30_stumps")
-area_size = Vector2(3600, 240)
+spawn_interval = 30.0
+area_size = Vector2(200000, 167)
 food_drop_chance = 0.75
 
 [node name="FireflyField" type="Node2D" parent="." unique_id=487533938]

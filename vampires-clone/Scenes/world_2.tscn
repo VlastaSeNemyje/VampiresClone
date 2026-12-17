@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://by3vohmuoks5k" path="res://Sounds/Music/The Long Descent.wav" id="10_hpuos"]
 [ext_resource type="Script" uid="uid://djm8y6nl5j05a" path="res://Utility/pressure_wave.gd" id="10_pw"]
 [ext_resource type="Script" uid="uid://dm615omebx2ud" path="res://Scenes/music_level.gd" id="12_c5t2i"]
+[ext_resource type="PackedScene" uid="uid://b5tupvx3wxuwm" path="res://Scenes/mist.tscn" id="18_cvh3s"]
 [ext_resource type="Script" uid="uid://c3s7dhh8tr5fe" path="res://Scenes/Objects/food_stump_field.gd" id="30_stumps"]
 [ext_resource type="Script" uid="uid://b8pbvcqfe08ly" path="res://Scenes/Obstacles/swamp_water.gd" id="31_water"]
 [ext_resource type="Script" uid="uid://epuc8air7yjw" path="res://Utility/follow_player_ground.gd" id="99_follow"]
@@ -182,6 +183,8 @@ script = ExtResource("99_follow")
 [node name="SwampWater" type="Node2D" parent="." unique_id=1487302611]
 z_index = -1
 script = ExtResource("31_water")
+average_scale = 1.5
+patches_per_chunk = 6
 
 [node name="Player" parent="." unique_id=1972239113 instance=ExtResource("2_go701")]
 
@@ -201,6 +204,8 @@ stream = ExtResource("10_hpuos")
 autoplay = true
 bus = &"WorldMusic"
 script = ExtResource("12_c5t2i")
+
+[node name="Mist" parent="." unique_id=1424011676 instance=ExtResource("18_cvh3s")]
 
 [connection signal="playerdeath" from="Player" to="snd_Music" method="_on_player_playerdeath"]
 [connection signal="run_continued" from="Player" to="snd_Music" method="_on_player_run_continued"]

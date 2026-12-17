@@ -25,6 +25,8 @@ extends Node2D
 @export_range(0.0, 1.0) var early_spawn_scale: float = 1.0
 ## How many seconds from the start of the run early_spawn_scale applies.
 @export var early_seconds: int = 120
+## Share of the normal enemy count that spawns the rest of the time (0.85 = 15% fewer). early_spawn_scale replaces it at the start.
+@export_range(0.0, 1.0) var spawn_scale: float = 1.0
 
 @export_group("Boss")
 ## Spawns when the countdown reaches zero, and killing it wins the run. Leave empty to win by surviving the countdown.
@@ -122,9 +124,10 @@ func _spawn_cycle(cycle: int, cycle_time: int, alive: int) -> int:
 		var sides = SIDES.duplicate()
 		sides.shuffle()
 		var count = ceili(i.enemy_num * count_mult)
-		if cycle == 0 and cycle_time <= early_seconds and early_spawn_scale < 1.0:
+		var scale_now = early_spawn_scale if cycle == 0 and cycle_time <= early_seconds else spawn_scale
+		if scale_now < 1.0:
 			# fractions carry over, so entries that spawn 1-2 enemies are thinned out too
-			var wanted = count * early_spawn_scale + _early_carry.get(idx, 0.5)
+			var wanted = count * scale_now + _early_carry.get(idx, 0.5)
 			count = floori(wanted)
 			_early_carry[idx] = wanted - count
 		for counter in count:
