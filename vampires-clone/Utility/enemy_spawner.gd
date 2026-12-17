@@ -20,6 +20,12 @@ extends Node2D
 ## Moments where the crowd gets much denser around the player.
 @export var pressure_waves: Array[Pressure_wave] = []
 
+@export_group("Early Game")
+## Share of the normal enemy count that spawns at the start of the base run (0.8 = 20% fewer).
+@export_range(0.0, 1.0) var early_spawn_scale: float = 1.0
+## How many seconds from the start of the run early_spawn_scale applies.
+@export var early_seconds: int = 120
+
 @export_group("Boss")
 ## Spawns when the countdown reaches zero, and killing it wins the run. Leave empty to win by surviving the countdown.
 @export var boss_scene: PackedScene
@@ -40,6 +46,7 @@ extends Node2D
 
 var time = 0
 var _delay_counters := {}
+var _early_carry := {}   # fraction of an enemy each spawn entry still owes while scaled down
 var _boss_alive := false
 var _boss_fight_time := 0   # seconds spent fighting the boss, they do not move the wave clock
 
@@ -114,7 +121,13 @@ func _spawn_cycle(cycle: int, cycle_time: int, alive: int) -> int:
 		var group_center = get_random_position()
 		var sides = SIDES.duplicate()
 		sides.shuffle()
-		for counter in ceili(i.enemy_num * count_mult):
+		var count = ceili(i.enemy_num * count_mult)
+		if cycle == 0 and cycle_time <= early_seconds and early_spawn_scale < 1.0:
+			# fractions carry over, so entries that spawn 1-2 enemies are thinned out too
+			var wanted = count * early_spawn_scale + _early_carry.get(idx, 0.5)
+			count = floori(wanted)
+			_early_carry[idx] = wanted - count
+		for counter in count:
 			var enemy_spawn = i.enemy.instantiate()
 			# Swarms (they have count_min / count_max) reserve their whole size; the Nemesis ignores the cap
 			var is_swarm = enemy_spawn.get("count_max") != null
