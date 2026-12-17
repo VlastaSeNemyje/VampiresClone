@@ -124,6 +124,24 @@ extends "res://Scripts/enemy.gd"
 @export var vignette_fade_time: float = 0.35
 @export var vignette_color: Color = Color(0.06, 0.04, 0.0, 1.0)
 
+@export_group("Intro")
+## When he appears the game freezes, the screen goes dark and his light searches for the player.
+@export var play_intro := true
+## Seconds the screen stays dark before his light comes on.
+@export var intro_dark_time: float = 2.0
+## Longest his light searches before it finds the player.
+@export var intro_search_time: float = 2.5
+## How far to the side of the player he appears. Keep it below search_length and caught_length.
+@export var intro_distance: float = 100.0
+## How black the screen gets (1 = nothing to see).
+@export_range(0.0, 1.0, 0.01) var intro_darkness: float = 0.97
+## Seconds the screen takes to go dark, and to light up again.
+@export var intro_fade_time: float = 0.4
+## Baba Yaga's hut, it shows up once the light is back. Leave empty for none.
+@export var hut_scene: PackedScene = preload("res://Scenes/baba_yaga_hut.tscn")
+## Where the hut stands, measured from the player. x is away from the boss.
+@export var hut_offset: Vector2 = Vector2(90, -30)
+
 @export_group("Death")
 ## Seconds the beams take to collapse into a dot when he dies.
 @export var death_collapse_time: float = 0.5
@@ -184,6 +202,10 @@ var _overheat_left := 0.0
 var _hurt_flicker_left := 0.0
 var _vignette: ColorRect
 var _vignette_amount := 0.0
+var _intro_running := false
+var _dark: ColorRect
+## Baba Yaga's hut, once it is in the world. When he dies the win scene plays on it (the spawner looks for "cage").
+var cage: Node2D
 
 static var _glow_texture: GradientTexture2D
 
@@ -198,6 +220,9 @@ func _ready():
 	# starts pointing away from the player, so it has to swing round to find him
 	_add_beam((global_position - player.global_position).angle(), 0.0)
 	_update_cone_look()
+	if play_intro:
+		_intro_running = true
+		_play_intro.call_deferred()
 
 ## Cuts the health bar into one section per phase with a dark line where each phase starts.
 func _add_phase_dividers():
@@ -286,7 +311,7 @@ void fragment() {
 		get_tree().current_scene.add_child(layer)
 		layer.add_child(_vignette)
 		_vignette.tree_exited.connect(layer.queue_free)
-	_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _update_vignette(delta: float):
 	if _vignette == null:
@@ -305,15 +330,19 @@ func _fade_out_vignette():
 	var rect := _vignette
 	_vignette = null
 	var mat := rect.material as ShaderMaterial
-	var tween := rect.create_tween()
+	var tween := rect.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_method(func(v): mat.set_shader_parameter("strength", v), _vignette_amount, 0.0, vignette_fade_time)
 	tween.tween_callback(rect.queue_free)
 
 func _exit_tree():
+	if is_instance_valid(_dark):
+		_dark.queue_free()
 	if is_instance_valid(_vignette):
 		_vignette.queue_free()
 
 func _physics_process(delta):
+	if _intro_running:
+		return
 	_alive_time += delta
 	super(delta)
 	if is_dead:
@@ -324,6 +353,140 @@ func _physics_process(delta):
 	_process_phase(delta)
 	_process_light(delta)
 	_process_call(delta)
+
+# --- Intro: darkness, the light finds the player, the screen comes back ---
+
+func _play_intro():
+	# an open level-up or pause screen is finished first
+	while get_tree().paused:
+		await get_tree().process_frame
+	# freezes the player, the enemies and the countdown; only he keeps running
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	var side: float = [-1.0, 1.0].pick_random()
+	global_position = _on_land(player.global_position + Vector2(side * intro_distance, 0.0))
+	animated_sprite_2d.flip_h = side > 0.0
+	animated_sprite_2d.pause()
+	_show_beams(false)
+	_add_darkness()
+
+	var fade := create_tween()
+	fade.tween_method(_set_dark_value.bind(&"darkness"), 0.0, intro_darkness, intro_fade_time)
+	await fade.finished
+	await create_tween().tween_interval(intro_dark_time).finished
+
+	await _search_for_player()
+
+	_beams[0].holding = true
+	_set_caught(true)
+	_update_cone_look()
+	var light_up := create_tween()
+	light_up.tween_method(_set_dark_value.bind(&"darkness"), intro_darkness, 0.0, intro_fade_time)
+	await light_up.finished
+	_dark.queue_free()
+	_add_hut(side)
+
+	animated_sprite_2d.play()
+	process_mode = Node.PROCESS_MODE_INHERIT
+	_intro_running = false
+	get_tree().paused = false
+
+## The light comes on pointing away from the player and swings round until it touches him.
+func _search_for_player():
+	var beam := _beams[0]
+	var to_player: Vector2 = player.global_position - (global_position + cone_origin)
+	_show_beams(true)
+	var time := 0.0
+	while true:
+		var progress := minf(time / maxf(intro_search_time, 0.01), 1.0)
+		var swing := deg_to_rad(160.0) + sin(progress * TAU * 1.5) * deg_to_rad(35.0)
+		beam.angle = wrapf(to_player.angle() + swing * (1.0 - progress), -PI, PI)
+		_update_cone_look()
+		_aim_darkness_hole(beam)
+		_set_dark_value(minf(time / 0.25, 1.0), &"reveal")
+		if progress >= 1.0 or (time > 0.25 and _is_in_light(beam, to_player)):
+			return
+		await get_tree().process_frame
+		time += get_process_delta_time()
+
+func _show_beams(value: bool):
+	for beam in _beams:
+		beam.sprite.visible = value
+		beam.glow.visible = value and glow_strength > 0.0
+		beam.applied_hidden = not value
+		beam.applied_glow_visible = beam.glow.visible
+
+## A black screen with a hole where his light falls, so the light shows what is under it.
+func _add_darkness():
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+uniform float darkness = 0.0;
+uniform float reveal = 0.0;
+uniform vec2 rect_size;
+uniform vec2 origin;
+uniform vec2 direction;
+uniform float reach;
+uniform float half_width;
+uniform float widest_share;
+void fragment() {
+	vec2 p = UV * rect_size - origin;
+	float along = dot(p, direction);
+	float across = abs(p.x * direction.y - p.y * direction.x);
+	float widest = reach * widest_share;
+	float half_at = half_width * clamp(along / (widest * 0.75), 0.0, 1.0);
+	if (along > widest) {
+		half_at *= 1.0 - 0.5 * (along - widest) / max(reach - widest, 0.001);
+	}
+	float lit = step(0.0, along) * (1.0 - smoothstep(reach - 6.0, reach, along))
+			* (1.0 - smoothstep(half_at - 4.0, half_at + 4.0, across));
+	float lamp = 1.0 - smoothstep(12.0, 34.0, length(p));
+	COLOR = vec4(0.0, 0.0, 0.0, darkness * (1.0 - max(lit, lamp) * reveal));
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.set_shader_parameter("darkness", 0.0)
+	mat.set_shader_parameter("reveal", 0.0)
+	mat.set_shader_parameter("widest_share", CONE_ART_WIDEST_ROW / float(CONE_ART_END_ROW))
+	_dark = ColorRect.new()
+	_dark.material = mat
+	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# at the back of the player's GUI layer: covers the world, not the bars and the timer
+	var gui_layer := player.get_node("GUILayer")
+	gui_layer.add_child(_dark)
+	gui_layer.move_child(_dark, 0)
+	_dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _set_dark_value(value: float, parameter: StringName):
+	(_dark.material as ShaderMaterial).set_shader_parameter(parameter, value)
+
+func _aim_darkness_hole(beam: Beam):
+	var view := get_viewport().get_canvas_transform()
+	var zoom := view.get_scale().x
+	_set_dark_param("rect_size", _dark.size)
+	_set_dark_param("origin", view * (global_position + cone_origin))
+	_set_dark_param("direction", Vector2.from_angle(beam.angle))
+	_set_dark_param("reach", _light_length(beam) * zoom)
+	_set_dark_param("half_width", cone_width * 0.5 * zoom)
+
+func _set_dark_param(parameter: String, value: Variant):
+	(_dark.material as ShaderMaterial).set_shader_parameter(parameter, value)
+
+func _add_hut(boss_side: float):
+	if hut_scene == null:
+		return
+	cage = hut_scene.instantiate()
+	cage.global_position = _on_land(player.global_position + Vector2(-boss_side * hut_offset.x, hut_offset.y))
+	cage.modulate.a = 0.0
+	cage.get_node("AnimatedSprite2D").flip_h = boss_side > 0.0
+	get_parent().add_child(cage)
+	cage.create_tween().tween_property(cage, "modulate:a", 1.0, intro_fade_time)
+
+# Swamp water must not swallow him or the hut
+func _on_land(pos: Vector2) -> Vector2:
+	var water := get_tree().get_first_node_in_group("water_field")
+	return pos if water == null else water.nearest_land(pos)
 
 # --- Calling Deckers ---
 
@@ -570,6 +733,7 @@ func death():
 		beam.glow.visible = false
 	health_bar.visible = false
 	_fade_out_vignette()
+	player.animated_sprite_2d.self_modulate = Color.WHITE
 	_drop_bonus_gems()
 	super()
 
@@ -577,6 +741,7 @@ func death():
 func _play_death_light():
 	var fx := Node2D.new()
 	fx.z_index = z_index
+	fx.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().current_scene.add_child(fx)
 	fx.global_position = global_position + cone_origin
 	var tween := fx.create_tween().set_parallel(true)

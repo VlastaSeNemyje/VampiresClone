@@ -79,6 +79,7 @@ cone_width = 45.0
 sweep_speed = 3.0
 caught_length = 120.0
 recatch_delay = 1.0
+glow_strength = 0.15
 movement_speed = 16
 hp = 2500
 experience = 50.0
