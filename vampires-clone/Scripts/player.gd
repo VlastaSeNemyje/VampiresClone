@@ -8,6 +8,9 @@ extends CharacterBody2D
 
 @export_group("Player Stats")
 @export var world_index: int = 0
+## Where the Leaf aura (and Ultra Green) is centered, relative to the player's feet.
+## Set per character so the circle sits on the middle of the sprite's body.
+@export var aura_center_offset: Vector2 = Vector2(0, -7)
 @export var movement_speed: float = 40.0
 @export var hp: float = 80
 @export var maxhp: float = 80
@@ -181,10 +184,23 @@ func _style_hud_red() -> void:
 		side.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		side.modulate = BUTTON_SIDE_TINT
 		side.size = Vector2(22, 22)
-		var x: float = lblTimer.position.x - 26.0 if i == 0 else lblTimer.position.x + lblTimer.size.x + 4.0
-		side.position = Vector2(x, lblTimer.position.y + (lblTimer.size.y - 22.0) * 0.5)
 		lblTimer.get_parent().add_child(side)
 		timerSides.append(side)
+	_layout_timer_sides()
+
+
+# Places the side ornaments just outside the timer text, so wide text like "BOSS TIME!" fits between them.
+func _layout_timer_sides() -> void:
+	if timerSides.size() < 2:
+		return
+	var font: Font = lblTimer.get_theme_font("font")
+	var font_size: int = lblTimer.get_theme_font_size("font_size")
+	var text_w: float = font.get_string_size(lblTimer.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var half: float = maxf(text_w, lblTimer.size.x) * 0.5
+	var cx: float = lblTimer.position.x + lblTimer.size.x * 0.5
+	var y: float = lblTimer.position.y + (lblTimer.size.y - 22.0) * 0.5
+	timerSides[0].position = Vector2(cx - half - 26.0, y)
+	timerSides[1].position = Vector2(cx + half + 4.0, y)
 
 
 # "Score: " in the lower right corner of the 640x360 screen. Right-aligned, so it grows to the left.
@@ -418,6 +434,7 @@ func spawn_falcon():
 func spawn_leaf_protection():
 	if not is_instance_valid(leaf_protection):
 		leaf_protection = LeafProtection.instantiate()
+		leaf_protection.center_offset = aura_center_offset
 		add_child(leaf_protection)
 	leaf_protection.update_leaf_protection()
 	
@@ -756,6 +773,7 @@ func change_time(argtime = 0):
 		timer_blink.kill()
 		timer_blink = null
 		lblTimer.modulate.a = 1.0
+	_layout_timer_sides()
 	# Without a boss, surviving until win_time ends the run as a win
 	if not has_boss and time >= win_time and not deathPanel.visible and not win_continued:
 		death()

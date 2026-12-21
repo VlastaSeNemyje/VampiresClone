@@ -29,6 +29,11 @@
 [ext_resource type="Texture2D" uid="uid://b8vrqrac1yoyc" path="res://Textures/Sprites/BabaLocked.png" id="25_babalocked"]
 [ext_resource type="Texture2D" uid="uid://is6voieiprq6" path="res://Textures/Sprites/LeshyLocked.png" id="26_leshylocked"]
 
+[ext_resource type="Texture2D" path="res://Textures/Sprites/L1.png" id="L0"]
+[ext_resource type="Texture2D" path="res://Textures/Sprites/L2.png" id="L1"]
+[ext_resource type="Texture2D" path="res://Textures/Sprites/L3.png" id="L2"]
+[ext_resource type="Texture2D" path="res://Textures/Sprites/L4.png" id="L3"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pd"]
 shader = ExtResource("19_pdshader")
 shader_parameter/updates_per_second = 7.000000285
@@ -84,6 +89,18 @@ frame_2/texture = ExtResource("9_bg5y3")
 frame_2/duration = 0.1
 frame_3/texture = ExtResource("10_mqqw7")
 frame_3/duration = 0.1
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_leshy"]
+frames = 4
+frame_0/texture = ExtResource("L0")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("L1")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("L2")
+frame_2/duration = 0.1
+frame_3/texture = ExtResource("L3")
+frame_3/duration = 0.1
+
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn"]
 content_margin_top = 0.0
@@ -258,7 +275,7 @@ portrait_texture = SubResource("AnimatedTexture_aeqf2")
 layout_mode = 2
 index = 1
 character_name = "Leshy"
-portrait_texture = ExtResource("8_fhfum")
+portrait_texture = SubResource("AnimatedTexture_leshy")
 locked_texture = ExtResource("26_leshylocked")
 
 [node name="Tab3" parent="CharacterTabs" unique_id=443502444 instance=ExtResource("3_tabs")]

@@ -201,6 +201,11 @@ func _apply_stats(lvl: int, size_bonus: float, cooldown_bonus: float) -> void:
 	if tick_timer.is_stopped():
 		tick_timer.start()
 
+	# The node itself sits at center_offset, so children must sit at its origin
+	# (otherwise the scene's baked-in offsets get scaled and the ring drifts off the disc).
+	leaves.position = Vector2.ZERO
+	collision.position = Vector2.ZERO
+
 	if evolved and _surge_timer.is_stopped():
 		_surge_timer.start(maxf(surge_interval, 0.5))
 
