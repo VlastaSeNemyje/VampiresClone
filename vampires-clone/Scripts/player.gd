@@ -351,20 +351,42 @@ func attack():
 @export var hurt_hold_time := 0.35
 @export_group("")
 @onready var snd_hurt: AudioStreamPlayer = $snd_hurt
+## Part of the sound (0-1) that is held while damage continues.
+@export var hurt_loop_start := 0.3
+@export var hurt_loop_end := 0.6
 var _hurt_timer: Timer
+var _hurt_tween: Tween
+var _hurt_base_db := 0.0
+
+
+func _fade_out_hurt_sound() -> void:
+	_hurt_tween = create_tween()
+	_hurt_tween.tween_property(snd_hurt, "volume_db", -60.0, 0.15)
+	_hurt_tween.tween_callback(func():
+		snd_hurt.stop()
+		snd_hurt.volume_db = _hurt_base_db
+		_hurt_tween = null)
 
 
 func _play_hurt_sound(_damage: float = 0.0, _min_gap: float = -1.0) -> void:
 	if _hurt_timer == null:
 		_hurt_timer = Timer.new()
 		_hurt_timer.one_shot = true
-		_hurt_timer.timeout.connect(func(): snd_hurt.stop())
+		_hurt_timer.timeout.connect(_fade_out_hurt_sound)
 		add_child(_hurt_timer)
+		_hurt_base_db = snd_hurt.volume_db
 		var wav := snd_hurt.stream as AudioStreamWAV
 		if wav:
-			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			wav.loop_begin = 0
-			wav.loop_end = int(wav.get_length() * wav.mix_rate)
+			# Play the start once, then ping-pong a middle slice so it holds a steady "aaaa"
+			# instead of restarting the whole "aaau" over and over.
+			var frames := int(wav.get_length() * wav.mix_rate)
+			wav.loop_mode = AudioStreamWAV.LOOP_PINGPONG
+			wav.loop_begin = int(frames * hurt_loop_start)
+			wav.loop_end = int(frames * hurt_loop_end)
+	if _hurt_tween:
+		_hurt_tween.kill()
+		_hurt_tween = null
+		snd_hurt.volume_db = _hurt_base_db
 	if not snd_hurt.playing:
 		snd_hurt.play()   # damage started
 	_hurt_timer.start(hurt_hold_time)   # each hit extends it; stops when damage stops
