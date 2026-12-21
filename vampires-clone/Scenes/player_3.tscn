@@ -127,7 +127,9 @@ world_index = 1
 aura_center_offset = Vector2(0, -14)
 hp = 150.0
 maxhp = 150.0
-hurt_hold_time = 3.0
+hurt_hold_time = 1.0
+hurt_loop_start = 0.1
+hurt_loop_end = 1.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=494512027]
 position = Vector2(0, -15)
