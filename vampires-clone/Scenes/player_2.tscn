@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dp8auny0qn4hj" path="res://Scenes/Attacks/kanec_base.gd" id="kanec_base"]
 [ext_resource type="Script" path="res://Scenes/Attacks/plague_base.gd" id="plague_base"]
 [ext_resource type="Script" path="res://Scenes/Attacks/plague_level.gd" id="plague_level"]
+[ext_resource type="AudioStream" uid="uid://caeej3y7w4ygp" path="res://Sounds/VFX/SFX_WAV_73.wav" id="hurt_snd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dgubp"]
 atlas = ExtResource("2_8os5a")
@@ -144,6 +145,12 @@ shape = SubResource("CapsuleShape2D_cvnsp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=607192347]
 zoom = Vector2(1.3, 1.3)
+
+[node name="snd_hurt" type="AudioStreamPlayer" parent="." unique_id=1900000001]
+stream = ExtResource("hurt_snd")
+volume_db = -4.0
+max_polyphony = 4
+bus = &"AttackVFX"
 
 [node name="LightPool" parent="." unique_id=65364923 instance=ExtResource("99_lightpool")]
 

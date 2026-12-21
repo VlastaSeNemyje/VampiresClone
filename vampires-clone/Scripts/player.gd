@@ -345,10 +345,37 @@ func attack():
 		spawn_mycelium_circle()
 
 
+# ---- Hurt sound: tweak the snd_hurt node (stream, volume, bus, max polyphony) and these ----
+@export_group("Hurt Sound")
+## The hurt sound starts with the first hit and loops until no damage has arrived for this many seconds.
+@export var hurt_hold_time := 0.35
+@export_group("")
+@onready var snd_hurt: AudioStreamPlayer = $snd_hurt
+var _hurt_timer: Timer
+
+
+func _play_hurt_sound(_damage: float = 0.0, _min_gap: float = -1.0) -> void:
+	if _hurt_timer == null:
+		_hurt_timer = Timer.new()
+		_hurt_timer.one_shot = true
+		_hurt_timer.timeout.connect(func(): snd_hurt.stop())
+		add_child(_hurt_timer)
+		var wav := snd_hurt.stream as AudioStreamWAV
+		if wav:
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = int(wav.get_length() * wav.mix_rate)
+	if not snd_hurt.playing:
+		snd_hurt.play()   # damage started
+	_hurt_timer.start(hurt_hold_time)   # each hit extends it; stops when damage stops
+
+
 func _on_hurt_box_hurt(damage, _angle, _knockback):
 	hp -= clamp(damage-armor, 1.0, 999.0)
 	healthBar.max_value = maxhp
 	healthBar.value = hp
+	if damage > 0 and hp > 0:
+		_play_hurt_sound(damage)
 	if hp <= 0:
 		death()
 
@@ -360,6 +387,8 @@ func drain_health(amount: float) -> void:
 	hp -= amount
 	healthBar.max_value = maxhp
 	healthBar.value = hp
+	if hp > 0 and amount > 0.0:
+		_play_hurt_sound()
 	if hp <= 0:
 		death()
 

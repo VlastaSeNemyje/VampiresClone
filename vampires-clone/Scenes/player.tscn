@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bf71bynv53120" path="res://Utility/basic_button.tscn" id="9_f1ek2"]
 [ext_resource type="PackedScene" uid="uid://cxai25oj4ejk3" path="res://Scenes/light_pool.tscn" id="99_lightpool"]
 [ext_resource type="Script" uid="uid://dfdf3i2qwjluh" path="res://Scripts/exp_bar_flash.gd" id="expflash"]
+[ext_resource type="AudioStream" uid="uid://caeej3y7w4ygp" path="res://Sounds/VFX/SFX_WAV_73.wav" id="hurt_snd"]
 [ext_resource type="Script" uid="uid://dni2eo6i3088s" path="res://Scenes/Attacks/incense_base.gd" id="incense_base"]
 [ext_resource type="Script" path="res://Scenes/Attacks/incense_level.gd" id="incense_level"]
 [ext_resource type="Script" uid="uid://dp8auny0qn4hj" path="res://Scenes/Attacks/kanec_base.gd" id="kanec_base"]
@@ -137,6 +138,12 @@ shape = SubResource("CapsuleShape2D_cvnsp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=607192347]
 zoom = Vector2(1.3, 1.3)
+
+[node name="snd_hurt" type="AudioStreamPlayer" parent="." unique_id=1900000001]
+stream = ExtResource("hurt_snd")
+volume_db = -21.249
+pitch_scale = 1.5
+bus = &"AttackVFX"
 
 [node name="LightPool" parent="." unique_id=1425963905 instance=ExtResource("99_lightpool")]
 
