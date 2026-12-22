@@ -498,6 +498,8 @@ func spawn_roots():
 func spawn_mycelium_circle():
 	if not is_instance_valid(mycelium_circle):
 		mycelium_circle = MyceliumCircle.instantiate()
+		# Same center as the Leaf Protection aura, for every character
+		mycelium_circle.center_offset = aura_center_offset
 		add_child(mycelium_circle)
 	mycelium_circle.update_mycelium()
 
