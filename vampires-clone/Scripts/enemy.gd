@@ -65,6 +65,9 @@ func _ready():
 	add_to_group("enemy")
 	collision_mask |= WATER_LAYER
 	hitBox.damage = enemy_damage
+	# The HitBox only gets detected, it never looks for anything itself. Left on, the HitBoxes
+	# of a crowd keep detecting each other for nothing.
+	hitBox.monitoring = false
 
 	if shared_flash_material == null:
 		shared_flash_material = ShaderMaterial.new()
@@ -235,13 +238,6 @@ func spawn_death_particles() -> CPUParticles2D:
 		particles.color = _get_average_sprite_color()
 	else:
 		particles.color = death_particle_color
-
-	var gradient = Gradient.new()
-	gradient.set_color(0, Color(1, 1, 1, 1))
-	gradient.set_color(1, Color(1, 1, 1, 0))
-	var gradient_texture = GradientTexture1D.new()
-	gradient_texture.gradient = gradient
-	particles.color_ramp = gradient_texture
 
 	get_tree().current_scene.add_child(particles)
 	particles.emitting = true

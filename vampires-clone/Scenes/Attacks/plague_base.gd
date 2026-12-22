@@ -75,7 +75,8 @@ func _spawn_later(delay: float, target: Node2D, stats: PlagueLevel):
 	else:
 		get_tree().create_timer(delay, false).timeout.connect(_spawn.bind(target, stats))
 
-func _spawn(target: Node2D, stats: PlagueLevel):
+# target is untyped: it may have been freed during the delay, and a typed argument would drop the shot
+func _spawn(target, stats: PlagueLevel):
 	if not is_instance_valid(target) or target.get("is_dead"):
 		var fallback = _enemies_by_distance()
 		if fallback.is_empty():
