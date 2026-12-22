@@ -87,15 +87,13 @@ extends "res://Scripts/enemy.gd"
 ## Optional sound of the whistle.
 @export var whistle_sound: AudioStream
 @export_range(-40.0, 12.0) var whistle_volume_db: float = 0.0
-## Shown above him when he whistles.
-@export var whistle_text: String = "♪ ♫"
-## Colour of that text.
+## Colour of the notes shown above him when he whistles.
 @export var whistle_color: Color = Color(1.0, 0.9, 0.4)
-## Where the text starts, measured from the boss.
+## Where the notes start, measured from the boss.
 @export var whistle_text_offset: Vector2 = Vector2(-10, -62)
-## How far the text floats up while fading.
+## How far the notes float up while fading.
 @export var whistle_text_rise: float = 16.0
-## Seconds the text stays visible.
+## Seconds the notes stay visible.
 @export var whistle_text_time: float = 1.0
 
 @export_group("Aim")
@@ -366,10 +364,36 @@ func _get_call_position() -> Vector2:
 		distance = 350.0
 	return player.global_position + Vector2.from_angle(randf() * TAU) * distance
 
+# The notes are drawn here because the pixel font has no music symbols (they were
+# missing in the web build, which cannot borrow them from a system font).
+const WHISTLE_NOTES := [
+	"...##.....######",
+	"...###....######",
+	"...#.##...#....#",
+	"...#..#...#....#",
+	"...#......#....#",
+	".###....###..###",
+	"####...####.####",
+	".##.....##...##.",
+]
+
+
+func _make_notes_texture() -> ImageTexture:
+	var image = Image.create_empty(WHISTLE_NOTES[0].length(), WHISTLE_NOTES.size(), false, Image.FORMAT_RGBA8)
+	for y in image.get_height():
+		for x in image.get_width():
+			if WHISTLE_NOTES[y][x] == "#":
+				image.set_pixel(x, y, Color.WHITE)
+	return ImageTexture.create_from_image(image)
+
+
 # Notes that float up from his head and fade, plus the sound if one is set
 func _show_whistle():
-	var notes = Label.new()
-	notes.text = whistle_text
+	var notes = Sprite2D.new()
+	notes.texture = _make_notes_texture()
+	notes.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	notes.centered = false
+	notes.scale = Vector2(2, 2)
 	notes.modulate = whistle_color
 	notes.position = whistle_text_offset
 	add_child(notes)

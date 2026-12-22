@@ -1,7 +1,8 @@
 extends Node
 
 # --- Slot 0 = starting Dryad/forest world, always unlocked ---
-# --- Slot 1 & 2 = unlocked by finishing the previous world     ---
+# --- Slot 1 = unlocked by finishing world 0                    ---
+# --- Slot 2 = sealed, cannot be unlocked in this release       ---
 var unlocked: Array[bool] = [true, false, false]
 ## -1 = no character confirmed yet (the menu starts like that)
 var selected_index: int = -1
@@ -14,7 +15,9 @@ const WORLD_SCENES := [
 	"res://Scenes/world_2.tscn",
 ]
 
-const SAVE_PATH := "user://progress.cfg"
+## New file name for this release: unlocks saved by earlier builds (progress.cfg) are ignored,
+## so everyone starts with only world 0 open.
+const SAVE_PATH := "user://progress_v2.cfg"
 ## High scores have their own file, so saving or deleting progress never touches them.
 const SCORES_PATH := "user://highscores.cfg"
 
@@ -48,12 +51,12 @@ func is_unlocked(index: int) -> bool:
 	return unlocked[index]
 
 
-# Progression is closed: only the first world/character is playable, winning does not unlock more.
-const PROGRESSION_CLOSED := true
+# Highest slot that winning can open. Raise to 2 to release the third world/character.
+const LAST_UNLOCKABLE := 1
 
 
 func unlock(index: int) -> void:
-	if PROGRESSION_CLOSED:
+	if index > LAST_UNLOCKABLE:
 		return
 	if index >= 0 and index < unlocked.size() and not unlocked[index]:
 		unlocked[index] = true
@@ -87,12 +90,13 @@ func save_progress() -> void:
 func load_progress() -> void:
 	var cfg = ConfigFile.new()
 	var err = cfg.load(SAVE_PATH)
-	if err == OK and not PROGRESSION_CLOSED:
+	if err == OK:
 		var loaded = cfg.get_value("progress", "unlocked", unlocked)
 		# Saved array comes back untyped; copy element by element
 		# (direct assignment to Array[bool] fails at runtime in Godot 4).
 		if loaded is Array and loaded.size() == unlocked.size():
-			for i in range(unlocked.size()):
+			# sealed slots stay locked even if an older save had them open
+			for i in range(LAST_UNLOCKABLE + 1):
 				unlocked[i] = bool(loaded[i])
 		unlocked[0] = true
 			
