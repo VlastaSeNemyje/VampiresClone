@@ -4,6 +4,9 @@ var _dead := false
 
 
 func _ready() -> void:
+	# The tracks are shorter than a run, so start over whenever one ends.
+	# finished is not emitted when the music is stopped from code.
+	finished.connect(play)
 	# If we came from the menu, wait for the forest ambience, then fade in.
 	if Engine.has_meta("level_music_delay"):
 		var delay: float = Engine.get_meta("level_music_delay")
