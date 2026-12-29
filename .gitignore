@@ -17,3 +17,6 @@ data_*/
 .vscode/
 .idea/
 *.swp
+
+# Godot import settings (not tracked)
+*.import

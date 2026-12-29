@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://otrfhcvklnyn"]
 
-[ext_resource type="Texture2D" uid="uid://bgx6j1pbq1xi4" path="res://Textures/Sprites/BeastHunter.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://bn1womy2tg724" path="res://Textures/Sprites/Enemies/BeastHunter.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://hr2ywyqgjdjw" path="res://Scripts/leshy_cage.gd" id="2_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_escape0"]

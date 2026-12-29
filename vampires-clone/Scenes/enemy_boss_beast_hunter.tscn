@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ctx4gdprrhc4y"]
 
 [ext_resource type="Script" uid="uid://6231vynavl8g" path="res://Scripts/beast_hunter.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://bgx6j1pbq1xi4" path="res://Textures/Sprites/BeastHunter.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://bn1womy2tg724" path="res://Textures/Sprites/Enemies/BeastHunter.png" id="2_tex"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_hurt"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_hit"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_snd"]

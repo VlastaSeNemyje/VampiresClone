@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://do6hvpnsvqj1y"]
 
 [ext_resource type="Script" uid="uid://b1t3flr4tf40w" path="res://Scripts/enemy.gd" id="1_ok3uk"]
-[ext_resource type="Texture2D" uid="uid://dhfpayflu8y2u" path="res://Textures/Sprites/Gerald2.png" id="2_ok3uk"]
+[ext_resource type="Texture2D" uid="uid://dhfpayflu8y2u" path="res://Textures/Sprites/Enemies/Gerald2.png" id="2_ok3uk"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_2jlum"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_14i0j"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_3cdtw"]

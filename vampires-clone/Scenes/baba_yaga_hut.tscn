@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://ctcug53n3ps5e" path="res://Textures/Sprites/BabaYaga.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://bp2tnwn38tpjs" path="res://Textures/Sprites/Enemies/BabaYaga.png" id="1_tex"]
 [ext_resource type="Script" path="res://Scripts/leshy_cage.gd" id="2_script"]
 
 [sub_resource type="AtlasTexture" id="Atlas_0"]

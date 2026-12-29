@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blrc83jxeub3d"]
 
 [ext_resource type="Script" uid="uid://crask6d84cg4i" path="res://Scripts/player.gd" id="1_8os5a"]
-[ext_resource type="Texture2D" uid="uid://ctcug53n3ps5e" path="res://Textures/Sprites/BabaYaga.png" id="2_8os5a"]
+[ext_resource type="Texture2D" uid="uid://bp2tnwn38tpjs" path="res://Textures/Sprites/Enemies/BabaYaga.png" id="2_8os5a"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://cinmsuxk78hoe" path="res://Textures/Sprites/BarBcg.png" id="4_fkybt"]
 [ext_resource type="Texture2D" uid="uid://4rbwqi0rmivn" path="res://Textures/Sprites/BarProgress.png" id="5_x3wgy"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cs3mtmo48llk"]
 
 [ext_resource type="Script" uid="uid://lib4nq1gkt4s" path="res://Scripts/light_master.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://jh82lqy53qmj" path="res://Textures/Sprites/MiniPeasant.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://btyd283anf005" path="res://Textures/Sprites/Enemies/MiniPeasant.png" id="2_tex"]
 [ext_resource type="PackedScene" uid="uid://cyadi38x6i7cn" path="res://Utility/hurt_box.tscn" id="3_hurt"]
 [ext_resource type="PackedScene" uid="uid://cthuwwjhu3woh" path="res://Utility/hit_box.tscn" id="4_hit"]
 [ext_resource type="AudioStream" uid="uid://bmhx672y3i5eh" path="res://Sounds/VFX/SFX_WAV_189.wav" id="5_snd"]
